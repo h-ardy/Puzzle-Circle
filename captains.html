@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-EEHN5UvXjL7XyBdPtDRmNNMzS75HKBNMK5Jtp+GKQKg=' 'sha256-ar079kMK3fs67xDPNKxd5J7zrVXd5UUrB6cBeSv+ohs=' 'sha256-vfCi9WYnmBeBSbIKZx6heaymJZmVf8kePYkEbkrFMvU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-UVNd/sSAkudB6opkITtpua57Kn3xzJf4BC4SC2V2fUM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Math Captains | Appalachian Puzzle Circle</title>
+<meta name="claude:search" content="Page about a small free competition math team for elementary students. It covers what students get, the plan for the year as a timeline, the budget as a donut chart and table, and funding progress. White layout with a cartoon parrot mascot.">
 <meta name="description" content="Math Captains is a free competition math team for ten students in rural Athens County, Ohio. What captains get, the plan for the year and how it is funded.">
 <link rel="canonical" href="https://appalachianpuzzlecircles.com/captains.html">
 <meta property="og:type" content="website">
@@ -17,514 +18,336 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#B8451F">
-<link rel="stylesheet" href="site.css?v=275f332a">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="site.css?v=3a">
+<style>
+.caphero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:32px;align-items:end}
+.parrot{position:relative;display:grid;justify-items:center;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.parrot .bird{width:min(170px,40vw);height:auto}
+.parrot .bubble{justify-self:start;position:relative;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 16px;font:600 17px/1.3 var(--body);max-width:16em;margin-bottom:12px;box-shadow:3px 3px 0 var(--ink)}
+.parrot .bubble::after{content:"";position:absolute;left:58%;bottom:-11px;width:16px;height:16px;background:#fff;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.parrot .who{font:600 13px var(--body);color:var(--muted);display:block;margin-bottom:2px}
+.parrot small{font-size:13px;color:var(--muted);margin-top:6px}
+@media (max-width:760px){.caphero .wrap{grid-template-columns:minmax(0,1fr)}}
+.crew{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:12px;list-style:none;margin:0;padding:0}
+.crew li{display:grid;gap:8px;text-align:center}
+.crew .fr{aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--gold-l)}
+.crew .fr svg,.crew .fr img{width:100%;height:100%;object-fit:cover;display:block}
+.crew span{font:600 13px var(--body);color:var(--muted)}
+@media (max-width:900px){.crew{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.gets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:0}
+.gets>div{border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:8px;align-content:start;background:#fff}
+.gets dt{font:600 19px var(--body);display:flex;gap:10px;align-items:center}
+.gets dt b{color:var(--rust);font:700 16px var(--body);flex:none}
+.gets dd{margin:0;color:var(--muted)}
+@media (max-width:900px){.gets{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.gets{grid-template-columns:minmax(0,1fr)}}
+.ledger{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:center}
+.donut{width:100%;max-width:320px;height:auto;display:block;margin:0 auto}
+.ledger .tot{font-size:17px;color:var(--muted);text-align:center;margin-top:12px}
+.ledger .tot b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font:600 14px var(--body);color:var(--muted);border-bottom:2px solid var(--ink)}
+tbody th{font:600 15px var(--body)}
+td{color:var(--muted)}
+.amt,.pct{text-align:right;white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+tfoot th,tfoot td{font:700 16px var(--body);color:var(--ink);border-bottom:0;border-top:2px solid var(--ink)}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:9px;vertical-align:0}
+@media (max-width:860px){.ledger{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack th,.stack td{border:0;padding:3px 0;text-align:left}.stack td[data-l]::before{content:attr(data-l) ": ";font-weight:700;color:var(--ink)}.stack td:empty{display:none}}
+.fund{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;list-style:none;margin:32px 0 0;padding:0}
+.fund li{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:6px;align-content:start}
+.fund li p{color:var(--muted)}
+@media (max-width:900px){.fund{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.fund{grid-template-columns:minmax(0,1fr)}}
+.swagbar{display:flex;gap:4px;align-items:center}
+.swagbar .meter{flex:1}
+</style>
 </head>
-<body class="cap">
+<body>
 <a class="skip" href="#main">Skip to Math Captains</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 200 180" aria-hidden="true"><g stroke="#15201C" stroke-width="12" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="23" fill="#E3B341"/></svg><span>Appalachian<br>Puzzle Circle</span></a>
+    <nav aria-label="Main"><ul class="nav"><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html" aria-current="page">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li></ul></nav>
+    <a class="btn sm joinlink" href="index.html#join">Join us</a>
+    <details class="mnav"><summary aria-label="Menu">Menu</summary><ul><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html" aria-current="page">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li><li><a href="index.html#join">Join us</a></li></ul></details>
+  </div>
+</header>
+<main id="main">
 
-<header class="phead seahead">
-  <nav class="nav" aria-label="Main">
-      <a class="brand" href="index.html">
-        <svg class="mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="#FBF1DE" stroke-width="11" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#5E9C82"><circle cx="100" cy="20" r="21"/><circle cx="22" cy="158" r="21"/><circle cx="178" cy="158" r="21"/></g><circle cx="100" cy="112" r="23" fill="#E5A727"/></svg>
-        <span>Appalachian<br>Puzzle Circle</span>
-      </a>
-      <ul>
-        <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li>
-        <li><a href="captains.html" aria-current="page">Captains</a></li>
-        <li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="donate.html">Donate</a></li>
-      </ul>
-      <a class="btn joinbtn" href="index.html#join"><span class="jb-eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span><span class="jb-text">Join us</span></a>
-    </nav>
-    <ul class="mnav" aria-label="Sections">
-      <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html" aria-current="page">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li>
-    </ul>
-  <div class="top">
-    <h1 class="vh">Math Captains</h1>
-    <div class="tl" aria-hidden="true"><svg><text>MATH CAPTAINS</text></svg></div>
-    <p class="intro">Ahoy! Math Captains is a crew of ten students from the Alexander district who want more math than school gives them. They train all year, sail into real competitions, and never pay a cent.</p>
+<section class="phead caphero">
+  <div class="wrap">
+    <div>
+      <h1>Math Captains</h1>
+      <p class="intro">Ahoy! Math Captains is a crew of ten students from the Alexander district who want more math than school gives them. They train all year, sail into real competitions, and never pay a cent.</p>
+    </div>
+    <button class="parrot" type="button" id="parrot" aria-label="Hear the next line from the captain and the parrot">
+      <p class="bubble" aria-live="polite"><span class="who" id="pw">Captain</span><span id="pl">Ahoy, future captains!</span></p>
+      <svg class="bird" aria-hidden="true" viewBox="0 0 120 176"><rect x="14" y="150" width="92" height="14" rx="7" fill="#A8693A" stroke="#16211D" stroke-width="4"/><g class="parrot">
+      <g class="p-tail"><path d="M44 120 L22 158 L34 160 L48 132 L46 162 L58 160 L58 126Z" fill="#B3301E" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/></g>
+      <ellipse cx="58" cy="98" rx="29" ry="38" fill="#3F9466" stroke="#16211D" stroke-width="4"/>
+      <path d="M58 82 Q74 98 66 124 Q56 132 50 118 Q46 98 58 82Z" fill="#7CC08F"/>
+      <g class="p-wing"><path d="M34 84 Q22 112 40 132 Q50 118 48 92Z" fill="#E3B341" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/><path d="M38 104 L45 100 M39 116 L46 111" stroke="#16211D" stroke-width="3" stroke-linecap="round"/></g>
+      <g class="p-head">
+        <path d="M56 26 Q52 10 62 6 Q62 18 66 22 Q70 8 80 8 Q74 18 74 26Z" fill="#B3301E" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/>
+        <circle cx="64" cy="48" r="25" fill="#3F9466" stroke="#16211D" stroke-width="4"/>
+        <circle cx="70" cy="44" r="10" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
+        <circle class="pupil" cx="72" cy="44" r="4.5" fill="#16211D"/>
+        <g class="p-jaw"><path d="M80 58 Q92 60 90 70 Q84 72 78 64Z" fill="#E3B341" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/></g>
+        <path d="M78 40 Q98 38 100 58 Q101 66 94 66 Q92 56 80 56Z" fill="#FBF1DE" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/>
+      </g>
+      <path d="M50 134 L48 146 M56 134 L58 146 M64 132 L66 146" stroke="#16211D" stroke-width="4" stroke-linecap="round"/>
+    </g></svg>
+      <small>Tap for more</small>
+    </button>
   </div>
-  <div class="sea" aria-hidden="true">
-    <svg class="sun" viewBox="0 0 140 140"><g class="rays" stroke="#16211D" stroke-width="4" stroke-linecap="round"><line x1="70" y1="6" x2="70" y2="22" transform="rotate(0 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(30 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(60 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(90 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(120 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(150 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(180 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(210 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(240 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(270 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(300 70 70)"/><line x1="70" y1="6" x2="70" y2="22" transform="rotate(330 70 70)"/></g><circle cx="70" cy="70" r="40" fill="#F7E2B2" stroke="#16211D" stroke-width="5"/></svg>
-    <svg class="cloud c1" viewBox="0 0 120 56"><path d="M18 50 Q2 50 4 38 Q6 26 20 28 Q22 10 42 12 Q52 0 68 8 Q86 2 92 20 Q112 18 114 34 Q116 50 98 50Z" fill="#FBF1DE" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/></svg>
-    <svg class="cloud c2" viewBox="0 0 120 56"><path d="M18 50 Q2 50 4 38 Q6 26 20 28 Q22 10 42 12 Q52 0 68 8 Q86 2 92 20 Q112 18 114 34 Q116 50 98 50Z" fill="#FBF1DE" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/></svg>
-    <svg class="wave w1" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true"><path stroke="#16211D" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="M0 60 Q100 35 200 60 T400 60 Q500 35 600 60 T800 60 Q900 35 1000 60 T1200 60 Q1300 35 1400 60 T1600 60 L1600 140 L0 140Z"/></svg>
-    <div class="ship-wrap"><svg class="ship" viewBox="0 0 240 230" aria-hidden="true">
-        <path d="M118 18 L118 170" stroke="#16211D" stroke-width="5" stroke-linecap="round"/>
-        <path class="flag" d="M118 22 L152 30 L118 38Z" fill="#B3301E" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M121 44 Q190 92 196 160 L121 160Z" fill="#FBF1DE" stroke="#16211D" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M114 58 Q66 104 52 160 L114 160Z" fill="#F7E2B2" stroke="#16211D" stroke-width="5" stroke-linejoin="round"/>
-        <g transform="translate(140 104) scale(.2)"><g stroke="#16211D" stroke-width="12" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="20"/><circle cx="22" cy="158" r="20"/><circle cx="178" cy="158" r="20"/></g><circle cx="100" cy="112" r="22" fill="#E5A727"/></g>
-        <path d="M20 166 L220 166 Q210 204 176 208 L64 208 Q30 204 20 166Z" fill="#7A4A26" stroke="#16211D" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M34 178 L206 178" stroke="#E3B341" stroke-width="4"/>
-        <circle cx="80" cy="192" r="7" fill="#F7E2B2" stroke="#16211D" stroke-width="3"/><circle cx="120" cy="192" r="7" fill="#F7E2B2" stroke="#16211D" stroke-width="3"/><circle cx="160" cy="192" r="7" fill="#F7E2B2" stroke="#16211D" stroke-width="3"/>
-      </svg></div>
-    <svg class="wave w2" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true"><path stroke="#16211D" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="M0 60 Q100 35 200 60 T400 60 Q500 35 600 60 T800 60 Q900 35 1000 60 T1200 60 Q1300 35 1400 60 T1600 60 L1600 140 L0 140Z"/></svg>
-    <svg class="wave w3" viewBox="0 0 1600 140" preserveAspectRatio="none" aria-hidden="true"><path stroke="#16211D" stroke-width="4" vector-effect="non-scaling-stroke" stroke-linejoin="round" d="M0 60 Q100 35 200 60 T400 60 Q500 35 600 60 T800 60 Q900 35 1000 60 T1200 60 Q1300 35 1400 60 T1600 60 L1600 140 L0 140Z"/></svg>
-  </div>
-  <section class="crewcar" aria-roledescription="carousel" aria-label="This year's Math Captains">
+  <svg class="ridges" data-seed="77" aria-hidden="true"></svg>
+</section>
+
+<section class="band" aria-labelledby="crew-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="crew-h">This year's Math Captains</h2></div>
     <!--
       Captain photos: put each photo in the captains folder (square-ish, about 600 px), then fill in the list below.
       Leave "photo" empty to keep the cartoon placeholder. Use first names only, and only with a parent's written OK.
     -->
     <script type="application/json" id="captain-list">
 [
-{
-"name": "Captain 1",
-"photo": ""
-},
-{
-"name": "Captain 2",
-"photo": ""
-},
-{
-"name": "Captain 3",
-"photo": ""
-},
-{
-"name": "Captain 4",
-"photo": ""
-},
-{
-"name": "Captain 5",
-"photo": ""
-},
-{
-"name": "Captain 6",
-"photo": ""
-},
-{
-"name": "Captain 7",
-"photo": ""
-},
-{
-"name": "Captain 8",
-"photo": ""
-},
-{
-"name": "Captain 9",
-"photo": ""
-},
-{
-"name": "Captain 10",
-"photo": ""
-}
+{"name": "Captain 1", "photo": ""},
+{"name": "Captain 2", "photo": ""},
+{"name": "Captain 3", "photo": ""},
+{"name": "Captain 4", "photo": ""},
+{"name": "Captain 5", "photo": ""},
+{"name": "Captain 6", "photo": ""},
+{"name": "Captain 7", "photo": ""},
+{"name": "Captain 8", "photo": ""},
+{"name": "Captain 9", "photo": ""},
+{"name": "Captain 10", "photo": ""}
 ]
     </script>
-    <ul class="cc-track"><li class="cc-card" data-i="0"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
+    <ul class="crew" id="crew"><li data-i="0"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 1</figcaption></figure></li><li class="cc-card" data-i="1"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#CFE3D6"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 1</span></li><li data-i="1"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 2</figcaption></figure></li><li class="cc-card" data-i="2"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F2C9B4"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 2</span></li><li data-i="2"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 3</figcaption></figure></li><li class="cc-card" data-i="3"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#D8DDEB"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 3</span></li><li data-i="3"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 4</figcaption></figure></li><li class="cc-card" data-i="4"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#EBD9A8"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 4</span></li><li data-i="4"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 5</figcaption></figure></li><li class="cc-card" data-i="5"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#CBE0E3"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 5</span></li><li data-i="5"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 6</figcaption></figure></li><li class="cc-card" data-i="6"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F0D3C2"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 6</span></li><li data-i="6"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 7</figcaption></figure></li><li class="cc-card" data-i="7"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#DCE6C8"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 7</span></li><li data-i="7"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 8</figcaption></figure></li><li class="cc-card" data-i="8"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#E8D4E2"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 8</span></li><li data-i="8"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 9</figcaption></figure></li><li class="cc-card" data-i="9"><figure><div class="cc-frame"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#D6E3EE"/>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 9</span></li><li data-i="9"><div class="fr"><svg class="cc-ph" viewBox="0 0 120 150" aria-hidden="true"><rect width="120" height="150" fill="#F7E2B2"/>
       <path d="M18 150 Q20 112 60 108 Q100 112 102 150Z" fill="#2A4E55" stroke="#16211D" stroke-width="3"/>
       <path d="M48 110 L60 128 L72 110Z" fill="#B3301E" stroke="#16211D" stroke-width="2.5" stroke-linejoin="round"/>
       <circle cx="60" cy="74" r="28" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
       <path d="M30 60 Q32 30 60 28 Q88 30 90 60Z" fill="#FBF1DE" stroke="#16211D" stroke-width="3" stroke-linejoin="round"/>
       <rect x="30" y="56" width="60" height="8" fill="#24404A" stroke="#16211D" stroke-width="2.5"/>
       <path d="M34 63 Q60 72 88 63 L92 67 Q60 80 30 67Z" fill="#16211D"/>
-      <text x="60" y="96" text-anchor="middle" font-family="Bowlby One, sans-serif" font-size="18" fill="#16211D" opacity=".35">?</text>
-    </svg></div><figcaption class="cc-name">Captain 10</figcaption></figure></li></ul>
-    <button class="cc-btn cc-prev" type="button" aria-label="Previous captain">&lsaquo;</button>
-    <button class="cc-btn cc-next" type="button" aria-label="Next captain">&rsaquo;</button>
-    <p class="vh" aria-live="polite" id="cc-live"></p>
-  </section>
-  <div class="crew" aria-hidden="true">
-    <p class="bubble b-cap" data-who="cap">Ahoy, future captains!</p>
-    <p class="bubble b-par hide" data-who="par">Squawk! Ahoy!</p>
-    <svg class="captain" viewBox="0 0 300 430" aria-hidden="true">
-      <defs><clipPath id="shirtClip"><path d="M98 200 Q150 182 202 200 L210 300 L90 300Z"/></clipPath></defs>
-      <g class="dock">
-        <rect x="46" y="356" width="22" height="90" fill="#7A4A26" stroke="#16211D" stroke-width="5"/>
-        <rect x="232" y="356" width="22" height="90" fill="#7A4A26" stroke="#16211D" stroke-width="5"/>
-        <rect x="20" y="338" width="268" height="24" rx="5" fill="#A8693A" stroke="#16211D" stroke-width="5"/>
-        <path d="M86 340 L86 360 M150 340 L150 360 M214 340 L214 360" stroke="#16211D" stroke-width="3"/>
-      </g>
-      <g class="legs">
-        <path d="M118 292 L116 336" stroke="#16211D" stroke-width="30" stroke-linecap="round"/>
-        <path d="M118 292 L116 336" stroke="#24404A" stroke-width="20" stroke-linecap="round"/>
-        <path d="M182 292 L184 336" stroke="#16211D" stroke-width="30" stroke-linecap="round"/>
-        <path d="M182 292 L184 336" stroke="#24404A" stroke-width="20" stroke-linecap="round"/>
-        <ellipse cx="108" cy="340" rx="22" ry="11" fill="#16211D"/>
-        <ellipse cx="192" cy="340" rx="22" ry="11" fill="#16211D"/>
-      </g>
-      <g class="arm-wave">
-        <path d="M108 214 Q78 196 62 150" stroke="#16211D" stroke-width="30" stroke-linecap="round" fill="none"/>
-        <path d="M108 214 Q78 196 62 150" stroke="#FBF1DE" stroke-width="20" stroke-linecap="round" fill="none"/>
-        <circle cx="60" cy="140" r="15" fill="#F0BE93" stroke="#16211D" stroke-width="5"/>
-        <circle cx="73" cy="146" r="6" fill="#F0BE93" stroke="#16211D" stroke-width="4"/>
-      </g>
-      <path d="M98 200 Q150 182 202 200 L210 300 L90 300Z" fill="#FBF1DE" stroke="#16211D" stroke-width="5" stroke-linejoin="round"/>
-      <g clip-path="url(#shirtClip)" fill="#2A4E55"><rect x="80" y="226" width="140" height="11"/><rect x="80" y="252" width="140" height="11"/><rect x="80" y="278" width="140" height="11"/></g>
-      <path d="M98 200 Q150 182 202 200 L210 300 L90 300Z" fill="none" stroke="#16211D" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M90 290 L210 290 L211 304 L89 304Z" fill="#24404A" stroke="#16211D" stroke-width="5" stroke-linejoin="round"/>
-      <rect x="140" y="288" width="20" height="18" rx="3" fill="#E3B341" stroke="#16211D" stroke-width="4"/>
-      <g class="arm-hold">
-        <path d="M196 214 Q222 236 226 262" stroke="#16211D" stroke-width="30" stroke-linecap="round" fill="none"/>
-        <path d="M196 214 Q222 236 226 262" stroke="#FBF1DE" stroke-width="20" stroke-linecap="round" fill="none"/>
-        <g transform="rotate(-28 230 268)"><rect x="206" y="256" width="62" height="20" rx="4" fill="#E3B341" stroke="#16211D" stroke-width="5"/><rect x="262" y="252" width="16" height="28" rx="4" fill="#CF8A2E" stroke="#16211D" stroke-width="5"/><path d="M226 256 L226 276 M244 256 L244 276" stroke="#16211D" stroke-width="3"/></g>
-        <circle cx="228" cy="266" r="15" fill="#F0BE93" stroke="#16211D" stroke-width="5"/>
-      </g>
-      <path d="M124 196 L150 236 L176 196Z" fill="#B3301E" stroke="#16211D" stroke-width="5" stroke-linejoin="round"/>
-      <path d="M140 200 L150 214 L160 200" fill="none" stroke="#16211D" stroke-width="3"/>
-      <g class="head">
-        <circle cx="94" cy="134" r="13" fill="#F0BE93" stroke="#16211D" stroke-width="5"/>
-        <circle cx="206" cy="134" r="13" fill="#F0BE93" stroke="#16211D" stroke-width="5"/>
-        <circle cx="150" cy="130" r="58" fill="#F0BE93" stroke="#16211D" stroke-width="5"/>
-        <path d="M94 98 Q90 124 100 132 Q102 112 114 100Z M206 98 Q210 124 200 132 Q198 112 186 100Z" fill="#5A3420" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/>
-        <circle cx="116" cy="152" r="10" fill="#E58C6E" opacity=".7"/>
-        <circle cx="184" cy="152" r="10" fill="#E58C6E" opacity=".7"/>
-        <g class="eyes">
-          <g class="eye"><ellipse cx="128" cy="138" rx="13" ry="16" fill="#FFFFFF" stroke="#16211D" stroke-width="4"/><circle class="pupil" cx="130" cy="140" r="6.5" fill="#16211D"/></g>
-          <g class="eye"><ellipse cx="172" cy="138" rx="13" ry="16" fill="#FFFFFF" stroke="#16211D" stroke-width="4"/><circle class="pupil" cx="174" cy="140" r="6.5" fill="#16211D"/></g>
-        </g>
-        <path d="M118 116 Q128 110 138 115 M162 115 Q172 110 182 116" stroke="#16211D" stroke-width="4" stroke-linecap="round" fill="none"/>
-        <path d="M150 142 Q156 152 148 154" stroke="#16211D" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-        <g class="mouth"><path d="M130 164 Q150 188 170 164Z" fill="#7A2618" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/><path d="M140 174 Q150 168 160 174 Q150 182 140 174Z" fill="#E58C6E"/></g>
-        <path d="M86 88 Q90 28 150 24 Q210 28 214 88Z" fill="#FBF1DE" stroke="#16211D" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M86 84 L214 84 L214 98 L86 98Z" fill="#24404A" stroke="#16211D" stroke-width="5" stroke-linejoin="round"/>
-        <path d="M98 94 Q150 104 214 94 L222 101 Q150 116 94 101Z" fill="#16211D"/>
-        <g transform="translate(138 40) scale(.12)"><g stroke="#16211D" stroke-width="22" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350" stroke="#16211D" stroke-width="10"><circle cx="100" cy="20" r="26"/><circle cx="22" cy="158" r="26"/><circle cx="178" cy="158" r="26"/></g><circle cx="100" cy="112" r="26" fill="#E3B341" stroke="#16211D" stroke-width="10"/></g>
-      </g>
-      <g transform="translate(166 74) scale(.8)"><g class="parrot">
-      <g class="p-tail"><path d="M44 120 L22 158 L34 160 L48 132 L46 162 L58 160 L58 126Z" fill="#B3301E" stroke="#16211D" stroke-width="6" stroke-linejoin="round"/></g>
-      <ellipse cx="58" cy="98" rx="29" ry="38" fill="#3F9466" stroke="#16211D" stroke-width="6"/>
-      <path d="M58 82 Q74 98 66 124 Q56 132 50 118 Q46 98 58 82Z" fill="#7CC08F"/>
-      <g class="p-wing"><path d="M34 84 Q22 112 40 132 Q50 118 48 92Z" fill="#E3B341" stroke="#16211D" stroke-width="6" stroke-linejoin="round"/><path d="M38 104 L45 100 M39 116 L46 111" stroke="#16211D" stroke-width="5" stroke-linecap="round"/></g>
-      <g class="p-head">
-        <path d="M56 26 Q52 10 62 6 Q62 18 66 22 Q70 8 80 8 Q74 18 74 26Z" fill="#B3301E" stroke="#16211D" stroke-width="6" stroke-linejoin="round"/>
-        <circle cx="64" cy="48" r="25" fill="#3F9466" stroke="#16211D" stroke-width="6"/>
-        <circle cx="70" cy="44" r="10" fill="#FBF1DE" stroke="#16211D" stroke-width="5"/>
-        <circle class="pupil" cx="72" cy="44" r="4.5" fill="#16211D"/>
-        <g class="p-jaw"><path d="M80 58 Q92 60 90 70 Q84 72 78 64Z" fill="#E3B341" stroke="#16211D" stroke-width="6" stroke-linejoin="round"/></g>
-        <path d="M78 40 Q98 38 100 58 Q101 66 94 66 Q92 56 80 56Z" fill="#FBF1DE" stroke="#16211D" stroke-width="6" stroke-linejoin="round"/>
-      </g>
-      <path d="M50 134 L48 146 M56 134 L58 146 M64 132 L66 146" stroke="#16211D" stroke-width="6" stroke-linecap="round"/>
-    </g></g>
-    </svg>
+      <text x="60" y="96" text-anchor="middle" font-family="Source Serif 4, Georgia, serif" font-size="18" fill="#16211D" opacity=".35">?</text>
+    </svg></div><span class="nm">Captain 10</span></li></ul>
   </div>
-</header>
+</section>
 
-<main id="main" class="page">
-  <section class="sec" id="why-guild" aria-labelledby="why-h">
-    <span class="tag l" aria-hidden="true">Ahoy</span>
-    <span class="tag r" aria-hidden="true">Alexander district</span>
-    <div class="in g-split">
-      <h2 class="h2" id="why-h">Ahoy, future captains</h2>
-      <div class="g-prose">
-        <p>Alexander eliminated its gifted program. The open library events give any kid a taste of real problem solving, but a few want to keep going, and around here there was no team, club or competition for them to go to.</p>
-        <p>Math Captains is that next step. The crew stays small on purpose, so every captain gets real attention from the instructors and a seat at every competition we enter.</p>
-      </div>
+<section class="band soft" id="why-guild" aria-labelledby="why-h">
+  <div class="wrap cols">
+    <h2 id="why-h">Ahoy, future captains</h2>
+    <div class="prose">
+      <p>Alexander eliminated its gifted program. The open library events give any kid a taste of real problem solving, but a few want to keep going, and around here there was no team, club or competition for them to go to.</p>
+      <p>Math Captains is that next step. The crew stays small on purpose, so every captain gets real attention from the instructors and a seat at every competition we enter.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec" id="nelsonville" aria-labelledby="nv-h">
-    <span class="tag l" aria-hidden="true">Next port</span>
-    <span class="tag r" aria-hidden="true">Nelsonville-York</span>
-    <div class="in g-split">
-      <div class="g-prose">
-        <h2 class="h2" id="nv-h">Next port: Nelsonville-York</h2>
-        <p class="lede">The same program for students in the Nelsonville-York district at the north end of Athens County.</p>
-      </div>
-      <div class="g-prose">
-        <p>Nelsonville-York students would get the same weekly check-ins, practice booklets, paid competition entry and a ride to Math Kangaroo. It shares the instructors, advisors and problem sets we've already built.</p>
-        <p class="nv-go"><a class="btn paper" href="#funding">Help us get there</a></p>
-      </div>
+<section class="band" id="nelsonville" aria-labelledby="nv-h">
+  <div class="wrap cols">
+    <div class="stack-sm">
+      <h2 id="nv-h">Next port: Nelsonville-York</h2>
+      <p class="lede">The same program for students in the Nelsonville-York district at the north end of Athens County.</p>
     </div>
-  </section>
-
-  <section class="sec" id="gets" aria-labelledby="gets-h">
-    <span class="tag l" aria-hidden="true">On board</span>
-    <span class="tag r" aria-hidden="true">All of it free</span>
-    <div class="in">
-      <h2 class="h2" id="gets-h">What every captain gets on board</h2>
-      <p class="lede g-lede">Families pay nothing. Grants and donations cover all of it.</p>
-      <dl class="g-gets">
-        <div><dt>A weekly check-in</dt><dd>An online session every week with an instructor and the rest of the group, to work problems and talk them through.</dd></div>
-        <div><dt>A monthly meetup</dt><dd>A longer in-person session once a month at the Athens branch of the Athens County Public Library.</dd></div>
-        <div><dt>Practice booklets</dt><dd>Six Math Kangaroo practice booklets for each student, plus Beast Academy Puzzles books and past contest problems to work through at sessions.</dd></div>
-        <div><dt>Competition entry</dt><dd>Math Kangaroo registration, paid for, plus a ride to the testing site and a meal that day. We also plan to enter a MOEMS team.</dd></div>
-        <div><dt>Materials at every session</dt><dd>Puzzle and game sets, mini whiteboards and printed problem packets.</dd></div>
-        <div><dt>Instructors and advisors</dt><dd>Student volunteer instructors from Albany and Athens high schools, backed by our official advisor, Blake Regan of Ohio University, and other doctoral advisors.</dd></div>
-      </dl>
+    <div class="prose">
+      <p>Nelsonville-York students would get the same weekly check-ins, practice booklets, paid competition entry and a ride to Math Kangaroo. It shares the instructors, advisors and problem sets we've already built.</p>
+      <p><a class="btn" href="#funding">Help us get there</a></p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec" id="plan" aria-labelledby="plan-h">
-    <span class="tag l" aria-hidden="true">The voyage</span>
-    <span class="tag r" aria-hidden="true">Year one and two</span>
-    <div class="in">
-      <h2 class="h2" id="plan-h">The voyage</h2>
-      <ol class="g-steps">
-        <li><span class="when">Once a year</span><div><h3>Sign on</h3><p>Students apply to join the crew, and ten get a spot for the year. <a href="index.html#join">Leave your email</a> and we'll tell you when they open.</p></div></li>
-        <li><span class="when">Every week</span><div><h3>Train the crew</h3><p>Online check-ins every week and an in-person session every month, working through problems a little harder than the last.</p></div></li>
-        <li><span class="when">March 18, 2027</span><div><h3>First port: Math Kangaroo</h3><p>The year's main competition. For most of the group it will be the first math competition they have ever entered. We may also enter a team in MOEMS, the Mathematical Olympiads for Elementary and Middle Schools.</p></div></li>
-        <li><span class="when">Year two</span><div><h3>Next horizon: AMC 8</h3><p>Captains who are ready move up to the AMC 8, the Mathematical Association of America's contest for middle school students.</p></div></li>
-      </ol>
+<section class="band soft" id="gets" aria-labelledby="gets-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="gets-h">What every captain gets on board</h2>
+      <p class="lede">Families pay nothing. Grants and donations cover all of it.</p>
     </div>
-  </section>
+    <dl class="gets"><div><dt><b>1</b>A weekly check-in</dt><dd>An online session every week with an instructor and the rest of the group, to work problems and talk them through.</dd></div><div><dt><b>2</b>A monthly meetup</dt><dd>A longer in-person session once a month at the Athens branch of the Athens County Public Library.</dd></div><div><dt><b>3</b>Practice booklets</dt><dd>Six Math Kangaroo practice booklets for each student, plus Beast Academy Puzzles books and past contest problems to work through at sessions.</dd></div><div><dt><b>4</b>Competition entry</dt><dd>Math Kangaroo registration, paid for, plus a ride to the testing site and a meal that day. We also plan to enter a MOEMS team.</dd></div><div><dt><b>5</b>Materials at every session</dt><dd>Puzzle and game sets, mini whiteboards and printed problem packets.</dd></div><div><dt><b>6</b>Instructors and advisors</dt><dd>Student volunteer instructors from Albany and Athens high schools, backed by our official advisor, Blake Regan of Ohio University, and other doctoral advisors.</dd></div></dl>
+  </div>
+</section>
 
-  <section class="sec" id="budget" aria-labelledby="budget-h">
-    <span class="tag l" aria-hidden="true">Ship's ledger</span>
-    <span class="tag r" aria-hidden="true">$1,517 this year</span>
-    <div class="in">
-      <div class="g-head">
-        <h2 class="h2" id="budget-h">The ship's ledger</h2>
-        <div class="cameo cm-budget" aria-hidden="true"><p class="bubble">No salaries, no rent. Squawk!</p><svg class="cameo-bird" viewBox="0 0 120 176"><rect x="14" y="150" width="92" height="14" rx="7" fill="#A8693A" stroke="#16211D" stroke-width="4"/><g class="parrot">
-      <g class="p-tail"><path d="M44 120 L22 158 L34 160 L48 132 L46 162 L58 160 L58 126Z" fill="#B3301E" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/></g>
-      <ellipse cx="58" cy="98" rx="29" ry="38" fill="#3F9466" stroke="#16211D" stroke-width="4"/>
-      <path d="M58 82 Q74 98 66 124 Q56 132 50 118 Q46 98 58 82Z" fill="#7CC08F"/>
-      <g class="p-wing"><path d="M34 84 Q22 112 40 132 Q50 118 48 92Z" fill="#E3B341" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/><path d="M38 104 L45 100 M39 116 L46 111" stroke="#16211D" stroke-width="3" stroke-linecap="round"/></g>
-      <g class="p-head">
-        <path d="M56 26 Q52 10 62 6 Q62 18 66 22 Q70 8 80 8 Q74 18 74 26Z" fill="#B3301E" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/>
-        <circle cx="64" cy="48" r="25" fill="#3F9466" stroke="#16211D" stroke-width="4"/>
-        <circle cx="70" cy="44" r="10" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
-        <circle class="pupil" cx="72" cy="44" r="4.5" fill="#16211D"/>
-        <g class="p-jaw"><path d="M80 58 Q92 60 90 70 Q84 72 78 64Z" fill="#E3B341" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/></g>
-        <path d="M78 40 Q98 38 100 58 Q101 66 94 66 Q92 56 80 56Z" fill="#FBF1DE" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/>
-      </g>
-      <path d="M50 134 L48 146 M56 134 L58 146 M64 132 L66 146" stroke="#16211D" stroke-width="4" stroke-linecap="round"/>
-    </g></svg></div>
-        <p class="g-total"><span>$1,517</span> for this year, about $152 per captain</p>
-      </div>
-      <div class="g-bar" role="img" aria-label="Budget split: math kangaroo past problems $114, practice booklets $150, beast academy puzzles books $144, instructor references $70, competition entry $379, travel $300, session materials $360"><span style="flex:114 1 0;background:#1F3940" title="Math Kangaroo past problems: $114"></span><span style="flex:150 1 0;background:#2E5E66" title="Practice booklets: $150"></span><span style="flex:144 1 0;background:#4F8A90" title="Beast Academy Puzzles books: $144"></span><span style="flex:70 1 0;background:#93BFC1" title="Instructor references: $70"></span><span style="flex:379 1 0;background:#8A2C17" title="Competition entry: $379"></span><span style="flex:300 1 0;background:#D0703F" title="Travel: $300"></span><span style="flex:360 1 0;background:#E3B341" title="Session materials: $360"></span></div>
-      <div class="g-tablewrap">
-        <table class="g-table">
+<section class="band" id="plan" aria-labelledby="plan-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="plan-h">The voyage</h2></div>
+    <ol class="tline" style="--n:4">
+      <li><span class="when">Once a year</span><h3>Sign on</h3><p>Students apply to join the crew, and ten get a spot for the year. <a href="index.html#join">Leave your email</a> and we'll tell you when they open.</p></li>
+      <li><span class="when">Every week</span><h3>Train the crew</h3><p>Online check-ins every week and an in-person session every month, working through problems a little harder than the last.</p></li>
+      <li class="key"><span class="when">March 18, 2027</span><h3>First port: Math Kangaroo</h3><p>The year's main competition. For most of the group it will be the first math competition they have ever entered. We may also enter a team in MOEMS, the Mathematical Olympiads for Elementary and Middle Schools.</p></li>
+      <li><span class="when">Year two</span><h3>Next horizon: AMC 8</h3><p>Captains who are ready move up to the AMC 8, the Mathematical Association of America's contest for middle school students.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band soft" id="budget" aria-labelledby="budget-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="budget-h">The ship's ledger</h2>
+      <p class="lede"><b style="color:var(--ink)">$1,517</b> for this year, about $152 per captain. No salaries, no rent.</p>
+    </div>
+    <div class="ledger">
+      <figure><svg class="donut" viewBox="0 0 220 220" role="img" aria-label="Budget split: math kangaroo past problems $114, practice booklets $150, beast academy puzzles books $144, instructor references $70, competition entry $379, travel $300, session materials $360"><path d="M111.20 10.01 A100 100 0 0 1 154.41 20.40 L137.53 54.45 A62 62 0 0 0 110.74 48.00Z" fill="#163A5C"><title>Math Kangaroo past problems: $114</title></path><path d="M156.55 21.49 A100 100 0 0 1 198.26 62.99 L164.72 80.86 A62 62 0 0 0 138.86 55.13Z" fill="#1F4E79"><title>Practice booklets: $150</title></path><path d="M199.37 65.13 A100 100 0 0 1 209.43 120.69 L171.64 116.63 A62 62 0 0 0 165.41 82.18Z" fill="#5B84AD"><title>Beast Academy Puzzles books: $144</title></path><path d="M209.14 123.07 A100 100 0 0 1 202.22 148.67 L167.18 133.97 A62 62 0 0 0 171.47 118.10Z" fill="#A9C2DA"><title>Instructor references: $70</title></path><path d="M201.27 150.87 A100 100 0 0 1 71.43 202.26 L86.09 167.20 A62 62 0 0 0 166.59 135.34Z" fill="#8E2F1F"><title>Competition entry: $379</title></path><path d="M69.23 201.31 A100 100 0 0 1 10.23 103.23 L48.14 105.80 A62 62 0 0 0 84.72 166.61Z" fill="#D16B4E"><title>Travel: $300</title></path><path d="M10.42 100.84 A100 100 0 0 1 108.80 10.01 L109.26 48.00 A62 62 0 0 0 48.26 104.32Z" fill="#F2B92B"><title>Session materials: $360</title></path><text x="110" y="108" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="30" fill="#15201C">$1,517</text><text x="110" y="132" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-size="12" fill="#535D58">this year</text></svg></figure>
+      <div style="overflow-x:auto">
+        <table class="stack">
           <thead><tr><th scope="col">What</th><th scope="col">Covers</th><th scope="col" class="amt">Cost</th><th scope="col" class="pct">Share</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><i class="sw" style="background:#1F3940"></i>Math Kangaroo past problems</th><td>Past-problem collections for grades 1-2, 3-4 and 5-6, both volumes of each</td><td class="amt">$114</td><td class="pct">8%</td></tr>
-            <tr><th scope="row"><i class="sw" style="background:#2E5E66"></i>Practice booklets</th><td>Six single-year Math Kangaroo booklets for each of the ten students</td><td class="amt">$150</td><td class="pct">10%</td></tr>
-            <tr><th scope="row"><i class="sw" style="background:#4F8A90"></i>Beast Academy Puzzles books</th><td>Levels 2 through 5, two copies of each for sessions</td><td class="amt">$144</td><td class="pct">9%</td></tr>
-            <tr><th scope="row"><i class="sw" style="background:#93BFC1"></i>Instructor references</th><td>MOEMS problem collection and Creative Problem Solving</td><td class="amt">$70</td><td class="pct">5%</td></tr>
-            <tr><th scope="row"><i class="sw" style="background:#8A2C17"></i>Competition entry</th><td>Math Kangaroo registration for ten students, plus a MOEMS Division E team fee</td><td class="amt">$379</td><td class="pct">25%</td></tr>
-            <tr><th scope="row"><i class="sw" style="background:#D0703F"></i>Travel</th><td>About 120 miles round trip to the testing site, plus meals on competition day</td><td class="amt">$300</td><td class="pct">20%</td></tr>
-            <tr><th scope="row"><i class="sw" style="background:#E3B341"></i>Session materials</th><td>Puzzle and game sets, mini whiteboards, markers, printed problem packets, contest timers and storage</td><td class="amt">$360</td><td class="pct">24%</td></tr>
-          </tbody>
+          <tbody><tr><th scope="row"><i class="sw" style="background:#163A5C"></i>Math Kangaroo past problems</th><td>Past-problem collections for grades 1-2, 3-4 and 5-6, both volumes of each</td><td class="amt">$114</td><td class="pct">8%</td></tr><tr><th scope="row"><i class="sw" style="background:#1F4E79"></i>Practice booklets</th><td>Six single-year Math Kangaroo booklets for each of the ten students</td><td class="amt">$150</td><td class="pct">10%</td></tr><tr><th scope="row"><i class="sw" style="background:#5B84AD"></i>Beast Academy Puzzles books</th><td>Levels 2 through 5, two copies of each for sessions</td><td class="amt">$144</td><td class="pct">9%</td></tr><tr><th scope="row"><i class="sw" style="background:#A9C2DA"></i>Instructor references</th><td>MOEMS problem collection and Creative Problem Solving</td><td class="amt">$70</td><td class="pct">5%</td></tr><tr><th scope="row"><i class="sw" style="background:#8E2F1F"></i>Competition entry</th><td>Math Kangaroo registration for ten students, plus a MOEMS Division E team fee</td><td class="amt">$379</td><td class="pct">25%</td></tr><tr><th scope="row"><i class="sw" style="background:#D16B4E"></i>Travel</th><td>About 120 miles round trip to the testing site, plus meals on competition day</td><td class="amt">$300</td><td class="pct">20%</td></tr><tr><th scope="row"><i class="sw" style="background:#F2B92B"></i>Session materials</th><td>Puzzle and game sets, mini whiteboards, markers, printed problem packets, contest timers and storage</td><td class="amt">$360</td><td class="pct">24%</td></tr></tbody>
           <tfoot><tr><th scope="row">Total</th><td></td><td class="amt">$1,517</td><td class="pct"></td></tr></tfoot>
         </table>
       </div>
-      <p class="small g-note">Instructors are volunteers and libraries lend the space, so none of this goes to salaries or rent.</p>
     </div>
-  </section>
+    <p class="small" style="margin-top:18px">Instructors are volunteers and libraries lend the space, so none of this goes to salaries or rent.</p>
+  </div>
+</section>
 
-  <section class="sec dusk" id="funding" aria-labelledby="funding-h">
-    <span class="tag l" aria-hidden="true">Funding</span>
-    <span class="tag r" aria-hidden="true">How you can help</span>
-    <div class="in">
-      <div class="g-split">
-        <div class="g-prose">
-          <h2 class="h2" id="funding-h">Fill the hold</h2>
-          <p class="lede">We've raised $1,000 of the $1,517. Families never pay.</p>
-        </div>
-        <div class="g-prose">
-          <div class="g-raise-row"><div class="g-raise" role="img" aria-label="$1,000 raised of $1,517, $517 to go"><span style="width:65.9%"></span></div><div class="g-swag" aria-hidden="true"><span>Swag</span></div></div>
-          <p class="g-raise-key"><strong>$1,000 raised</strong><span>$517 to go, then swag</span></p>
-        </div>
+<section class="band" id="funding" aria-labelledby="funding-h">
+  <div class="wrap">
+    <div class="cols">
+      <div class="stack-sm">
+        <h2 id="funding-h">Fill the hold</h2>
+        <p class="lede">We've raised $1,000 of the $1,517. Families never pay.</p>
       </div>
-      <ul class="g-fund">
-        <li><h3>Still needed</h3><p>$517 to finish this year's budget above.</p></li>
-        <li><h3>Room for swag</h3><p>Captain shirts, hats and stickers for the crew aren't in the budget yet. Once the $517 is in, anything extra goes to swag. A local business that wants its name on the shirts can cover it too. <a href="donate.html">Get in touch</a>.</p></li>
-        <li><h3>Not funded yet</h3><p>Chromebooks for students who don't have a computer at home, and medals at the end of the year. We'll add them as soon as the money is there.</p></li>
-        <li><h3>Tax-deductible</h3><p>We're fiscally sponsored by a 501(c)(3) nonprofit, so gifts made through our sponsor are tax-deductible. <a href="donate.html#tax">How to give through our sponsor</a>.</p></li>
-        <li><h3>Given in kind</h3><p>Every instructor's time, faculty advising and the library meeting rooms.</p></li>
-        <li><h3>You</h3><p>If your organization funds math or education in Appalachian Ohio, a gift of any size goes straight to the lines above. <a href="donate.html">See how to give</a>.</p></li>
-      </ul>
+      <div>
+        <div class="swagbar"><div class="meter" role="img" aria-label="$1,000 raised of $1,517, $517 to go"><span style="width:65.9%" data-grow></span></div></div>
+        <p class="meter-key"><strong>$1,000 raised</strong><span>$517 to go, then swag</span></p>
+      </div>
     </div>
-  </section>
+    <ul class="fund">
+      <li><h3>Still needed</h3><p>$517 to finish this year's budget above.</p></li>
+      <li><h3>Room for swag</h3><p>Captain shirts, hats and stickers for the crew aren't in the budget yet. Once the $517 is in, anything extra goes to swag. A local business that wants its name on the shirts can cover it too. <a href="donate.html">Get in touch</a>.</p></li>
+      <li><h3>Not funded yet</h3><p>Chromebooks for students who don't have a computer at home, and medals at the end of the year. We'll add them as soon as the money is there.</p></li>
+      <li><h3>Tax-deductible</h3><p>We're fiscally sponsored by a 501(c)(3) nonprofit, so gifts made through our sponsor are tax-deductible. <a href="donate.html#tax">How to give through our sponsor</a>.</p></li>
+      <li><h3>Given in kind</h3><p>Every instructor's time, faculty advising and the library meeting rooms.</p></li>
+      <li><h3>You</h3><p>If your organization funds math or education in Appalachian Ohio, a gift of any size goes straight to the lines above. <a href="donate.html">See how to give</a>.</p></li>
+    </ul>
+  </div>
+</section>
 
-  <section class="sec" id="next" aria-labelledby="next-h">
-    <span class="tag l" aria-hidden="true">Apply</span>
-    <span class="tag r" aria-hidden="true">Once a year</span>
-    <div class="in pnext">
-      <div style="display:grid;gap:14px">
-        <h2 class="h2" id="next-h">Ready to come aboard?</h2>
-        <p class="lede">Applications open once a year. Leave your email and we'll tell you when.</p>
-      </div>
-      <div class="pn-act"><div class="cameo cm-next" aria-hidden="true"><p class="bubble">Squawk! Come aboard!</p><svg class="cameo-bird" viewBox="0 0 120 176"><rect x="14" y="150" width="92" height="14" rx="7" fill="#A8693A" stroke="#16211D" stroke-width="4"/><g class="parrot">
-      <g class="p-tail"><path d="M44 120 L22 158 L34 160 L48 132 L46 162 L58 160 L58 126Z" fill="#B3301E" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/></g>
-      <ellipse cx="58" cy="98" rx="29" ry="38" fill="#3F9466" stroke="#16211D" stroke-width="4"/>
-      <path d="M58 82 Q74 98 66 124 Q56 132 50 118 Q46 98 58 82Z" fill="#7CC08F"/>
-      <g class="p-wing"><path d="M34 84 Q22 112 40 132 Q50 118 48 92Z" fill="#E3B341" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/><path d="M38 104 L45 100 M39 116 L46 111" stroke="#16211D" stroke-width="3" stroke-linecap="round"/></g>
-      <g class="p-head">
-        <path d="M56 26 Q52 10 62 6 Q62 18 66 22 Q70 8 80 8 Q74 18 74 26Z" fill="#B3301E" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/>
-        <circle cx="64" cy="48" r="25" fill="#3F9466" stroke="#16211D" stroke-width="4"/>
-        <circle cx="70" cy="44" r="10" fill="#FBF1DE" stroke="#16211D" stroke-width="3"/>
-        <circle class="pupil" cx="72" cy="44" r="4.5" fill="#16211D"/>
-        <g class="p-jaw"><path d="M80 58 Q92 60 90 70 Q84 72 78 64Z" fill="#E3B341" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/></g>
-        <path d="M78 40 Q98 38 100 58 Q101 66 94 66 Q92 56 80 56Z" fill="#FBF1DE" stroke="#16211D" stroke-width="4" stroke-linejoin="round"/>
-      </g>
-      <path d="M50 134 L48 146 M56 134 L58 146 M64 132 L66 146" stroke="#16211D" stroke-width="4" stroke-linecap="round"/>
-    </g></svg></div><a class="btn paper" href="index.html#join">Hear when applications open</a></div>
+<section class="band" id="next" aria-labelledby="next-h" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta">
+      <div class="stack-sm"><h2 id="next-h">Ready to come aboard?</h2><p class="lede">Applications open once a year. Leave your email and we'll tell you when.</p></div>
+      <a class="btn" href="index.html#join">Hear when applications open</a>
     </div>
-  </section>
+  </div>
+</section>
+
 </main>
-
 <footer>
-  <svg class="foothills strip" data-seed="251" aria-hidden="true"></svg>
-  <div class="in">
+  <svg class="ridges" data-seed="131" data-layers="foot" aria-hidden="true"></svg>
+  <div class="wrap">
     <div>
       <p class="name">Appalachian Puzzle Circle</p>
       <p>Albany, Ohio. Free math, run by student volunteers, for any kid in Athens County who wants it.</p>
       <p class="legal"><a href="privacy.html">Privacy</a><a href="privacy.html#cookies">Cookies</a><a href="privacy.html#children">Children's privacy</a><a href="terms.html">Terms</a></p>
+      <p class="credit">Supported by the Nelsonville Community Foundation of the Foundation for Appalachian Ohio.</p>
     </div>
     <p><a href="index.html">Back to the handshake puzzle</a></p>
   </div>
 </footer>
-
-<script src="site.js?v=c341c76e"></script>
+<script src="site.js?v=3a"></script>
 <script>
-(() => {
-  const go = () => { window.PC.setVW(); window.PC.measureCap(); window.PC.fitTitles(); window.PC.drawStrips(); };
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(go, 120); });
-  (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('100px "Bowlby One"').then(() => document.fonts.ready), new Promise(r => setTimeout(r, 1500))]).then(go) : go();
-})();
-</script>
-<script>
-(() => {
-  const crew = document.querySelector('.crew'); if (!crew) return;
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const cap = crew.querySelector('.b-cap'), par = crew.querySelector('.b-par'), svg = crew.querySelector('.captain');
+{
   const lines = [
     ['Ahoy, future captains!', 'Squawk! Ahoy!'],
     ['Ten spots on this ship each year.', 'Ten! Ten! Squawk!'],
     ['First port: Math Kangaroo, March 18.', 'Puzzles ahoy!'],
     ['Families never pay a cent.', 'Free math! Squawk!'],
-    ['Applications open once a year.', 'Sign on! Sign on!']
+    ['Applications open once a year.', 'Sign on! Sign on!'],
+    ['No salaries, no rent.', 'Squawk!'],
+    ['Ready to come aboard?', 'Squawk! Come aboard!']
   ];
-  let i = 0, t1, t2;
-  const pop = (el, txt) => { el.textContent = txt; el.classList.remove('hide', 'pop'); void el.offsetWidth; el.classList.add('pop'); };
-  const talk = (who) => { svg.classList.remove(who); void svg.offsetWidth; svg.classList.add(who); };
-  const say = () => {
-    clearTimeout(t1); clearTimeout(t2);
-    const [a, b] = lines[i];
-    par.classList.add('hide'); pop(cap, a); talk('talk-cap');
-    t1 = setTimeout(() => { pop(par, b); talk('talk-par'); }, calm ? 0 : 1400);
-    if (!calm) t2 = setTimeout(next, 5200);
-  };
-  const next = () => { i = (i + 1) % lines.length; say(); };
-  crew.addEventListener('click', next);
-  if (!calm) setTimeout(say, 700); else { par.classList.remove('hide'); }
-  // eyes follow the pointer
-  if (calm || !matchMedia('(pointer: fine)').matches) return;
-  const pupils = [...document.querySelectorAll('.cap .pupil')];
-  const base = pupils.map(p => [p, +p.getAttribute('cx'), +p.getAttribute('cy')]);
-  let raf = 0, mx = 0, my = 0;
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
-  function look() {
-    raf = 0;
-    for (const [p] of base) {
-      const r = p.ownerSVGElement.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
-      const pr = p.getBoundingClientRect(), cx = pr.left + pr.width / 2, cy = pr.top + pr.height / 2;
-      const a = Math.atan2(my - cy, mx - cx), d = Math.min(1, Math.hypot(mx - cx, my - cy) / 200);
-      p.style.transform = `translate(${(Math.cos(a) * 3.5 * d).toFixed(2)}px, ${(Math.sin(a) * 4 * d).toFixed(2)}px)`;
-    }
-  }
-})();
-</script>
-<script id="crewcar-js">
-(() => {
-  const root = document.querySelector('.crewcar'); if (!root) return;
-  let list = []; try { list = JSON.parse(document.getElementById('captain-list').textContent); } catch (e) {}
-  const cards = [...root.querySelectorAll('.cc-card')], live = document.getElementById('cc-live');
-  cards.forEach((c, i) => {
-    const d = list[i]; if (!d) return;
-    if (d.name) c.querySelector('.cc-name').textContent = d.name;
-    if (d.photo) { const im = new Image(); im.alt = d.name || ''; im.decoding = 'async'; im.src = 'captains/' + d.photo; im.onload = () => { const f = c.querySelector('.cc-frame'); f.innerHTML = ''; f.appendChild(im); }; }
+  const btn = document.getElementById('parrot'), who = document.getElementById('pw'), line = document.getElementById('pl');
+  let i = 0, part = 0;
+  btn.addEventListener('click', () => {
+    part = 1 - part; if (part === 0) i = (i + 1) % lines.length;
+    who.textContent = part ? 'Parrot' : 'Captain';
+    line.textContent = lines[i][part];
   });
-  const n = cards.length, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cur = 0, timer = 0, paused = false;
-  const set = (k, say) => {
-    cur = (k + n) % n;
-    cards.forEach((c, i) => {
-      const off = ((i - cur + n + n / 2) % n) - n / 2;
-      c.className = 'cc-card' + (off === 0 ? ' is-main' : off === -1 ? ' is-prev' : off === 1 ? ' is-next' : off < 0 ? ' is-gone-l' : ' is-gone-r');
-      c.setAttribute('aria-hidden', off === 0 ? 'false' : 'true');
-    });
-    if (say) live.textContent = `${cards[cur].querySelector('.cc-name').textContent}, ${cur + 1} of ${n}`;
-  };
-  const go = (d, say) => { set(cur + d, say); restart(); };
-  const restart = () => { clearInterval(timer); if (!calm && !paused) timer = setInterval(() => set(cur + 1), 3200); };
-  root.querySelector('.cc-prev').addEventListener('click', () => go(-1, true));
-  root.querySelector('.cc-next').addEventListener('click', () => go(1, true));
-  root.addEventListener('click', e => { const c = e.target.closest('.cc-card'); if (!c) return; if (c.classList.contains('is-prev')) go(-1, true); if (c.classList.contains('is-next')) go(1, true); });
-  root.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(-1, true); if (e.key === 'ArrowRight') go(1, true); });
-  const hold = v => { paused = v; restart(); };
-  root.addEventListener('pointerenter', () => hold(true)); root.addEventListener('pointerleave', () => hold(false));
-  root.addEventListener('focusin', () => hold(true)); root.addEventListener('focusout', () => hold(false));
-  document.addEventListener('visibilitychange', () => hold(document.hidden));
-  let sx = null;
-  root.addEventListener('pointerdown', e => { sx = e.clientX; });
-  root.addEventListener('pointerup', e => { if (sx !== null && Math.abs(e.clientX - sx) > 40) go(e.clientX < sx ? 1 : -1, true); sx = null; });
-  set(0, false); restart();
-})();
+  let list = []; try { list = JSON.parse(document.getElementById('captain-list').textContent); } catch (e) {}
+  document.querySelectorAll('#crew li').forEach((li, k) => {
+    const d = list[k]; if (!d) return;
+    if (d.name) li.querySelector('.nm').textContent = d.name;
+    if (d.photo) { const im = new Image(); im.alt = d.name || ''; im.decoding = 'async'; im.src = 'captains/' + d.photo; im.onload = () => { const f = li.querySelector('.fr'); f.textContent = ''; f.appendChild(im); }; }
+  });
+  document.querySelectorAll('table.stack').forEach(t => { const h = [...t.tHead.rows[0].cells].map(c => c.textContent); t.querySelectorAll('tbody tr').forEach(r => [...r.cells].forEach((c, j) => { if (c.tagName === 'TD') c.dataset.l = h[j]; })); });
+}
 </script>
 </body>
 </html>

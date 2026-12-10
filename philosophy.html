@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-quUXwiDOFn8uEe6Skqku4nM3qAwuKWTOd9Cr3ZfVa0g=' 'sha256-vfCi9WYnmBeBSbIKZx6heaymJZmVf8kePYkEbkrFMvU=' 'sha256-xFv2oEyme5iN/gQv3yk++RVvQQwKaFUjJFEVZpELtYc='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' ; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Philosophy | Appalachian Puzzle Circle</title>
+<meta name="claude:search" content="Six beliefs behind a free math program for kids, each paired with a small handshake-graph drawing that grows by one dot.">
 <meta name="description" content="What the Appalachian Puzzle Circle believes about math, kids and who gets to do it: puzzles first, free for every family, taught by students.">
 <link rel="canonical" href="https://appalachianpuzzlecircles.com/philosophy.html">
 <meta property="og:type" content="website">
@@ -17,90 +18,94 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#B8451F">
-<link rel="stylesheet" href="site.css?v=275f332a">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="site.css?v=3a">
+<style>
+.ph-list{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.ph-item{display:grid;grid-template-columns:150px minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(26px,3.5vw,44px) 0;border-top:1px solid var(--line)}
+.ph-item:last-child{border-bottom:1px solid var(--line)}
+.ph-graph{width:100%;height:auto;overflow:visible}
+.ph-lines line{stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;opacity:.75}
+.ph-dots circle{fill:var(--green);stroke:#fff;stroke-width:2}
+.ph-item:nth-child(even) .ph-dots circle{fill:var(--gold)}
+.ph-fig figcaption{text-align:center;font:600 14px var(--body)}
+.ph-text{display:grid;gap:12px;max-width:66ch}
+.ph-text h3{font-size:clamp(22px,2.4vw,28px);display:flex;gap:14px;align-items:baseline}
+.ph-num{font:700 16px var(--body);color:var(--rust)}
+.ph-text p{color:var(--muted)}
+.ph-fact{color:var(--ink)!important;font-weight:700;border-left:3px solid var(--green);padding-left:12px}
+@media (max-width:640px){.ph-item{grid-template-columns:minmax(0,1fr)}.ph-fig{max-width:140px}}
+</style>
 </head>
-<body class="philo">
-<div class="colonnade" aria-hidden="true"><svg class="col-svg l"></svg><svg class="col-svg r"></svg></div><!-- /colonnade -->
+<body>
 <a class="skip" href="#main">Skip to what we believe</a>
-
-<header class="phead">
-  <nav class="nav" aria-label="Main">
-      <a class="brand" href="index.html">
-        <svg class="mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="#FBF1DE" stroke-width="11" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#5E9C82"><circle cx="100" cy="20" r="21"/><circle cx="22" cy="158" r="21"/><circle cx="178" cy="158" r="21"/></g><circle cx="100" cy="112" r="23" fill="#E5A727"/></svg>
-        <span>Appalachian<br>Puzzle Circle</span>
-      </a>
-      <ul>
-        <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li>
-        <li><a href="captains.html">Captains</a></li>
-        <li><a href="philosophy.html" aria-current="page">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="donate.html">Donate</a></li>
-      </ul>
-      <a class="btn joinbtn" href="index.html#join"><span class="jb-eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span><span class="jb-text">Join us</span></a>
-    </nav>
-    <ul class="mnav" aria-label="Sections">
-      <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html" aria-current="page">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li>
-    </ul>
-  <div class="top">
-    <h1 class="vh">Our philosophy</h1>
-    <div class="tl" aria-hidden="true"><svg><text>PHILOSOPHY</text></svg></div>
-    <p class="intro">Most kids don't dislike math. They dislike the version they were given. Here is what we do instead, and why.</p>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 200 180" aria-hidden="true"><g stroke="#15201C" stroke-width="12" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="23" fill="#E3B341"/></svg><span>Appalachian<br>Puzzle Circle</span></a>
+    <nav aria-label="Main"><ul class="nav"><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html" aria-current="page">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li></ul></nav>
+    <a class="btn sm joinlink" href="index.html#join">Join us</a>
+    <details class="mnav"><summary aria-label="Menu">Menu</summary><ul><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html" aria-current="page">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li><li><a href="index.html#join">Join us</a></li></ul></details>
   </div>
-  <svg class="strip" data-seed="59" data-sky="1" aria-hidden="true"></svg>
 </header>
-
-<main id="main" class="page">
-  <section class="sec" id="beliefs" aria-labelledby="beliefs-h">
-    <span class="tag l" aria-hidden="true">What we believe</span>
-    <span class="tag r" aria-hidden="true">Six ideas</span>
-    <div class="in">
-      <div class="g-prose ph-lead">
-        <h2 class="h2" id="beliefs-h">Six things we believe</h2>
-        <p class="lede">Each one comes with a handshake puzzle, the same one in our logo. Every kid shakes hands with every other kid once. Add one more kid and count the handshakes.</p>
-      </div>
-      <ol class="ph-list">
-      <li class="ph-item">
-        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="50.0" y2="92.0" pathLength="1" style="--d:0.00s"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="50.0" cy="92.0" r="6.5"/></g></svg><figcaption>2 kids, 1 handshake</figcaption></figure>
+<main id="main">
+<section class="phead ">
+  <div class="wrap">
+    <h1>Our philosophy</h1>
+    <p class="intro">Most kids don't dislike math. They dislike the version they were given. Here is what we do instead, and why.</p>
+    
+  </div>
+  <svg class="ridges" data-seed="59" aria-hidden="true"></svg>
+</section>
+<section class="band" id="beliefs" aria-labelledby="beliefs-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="beliefs-h">Six things we believe</h2><p class="lede">Each one comes with a handshake puzzle, the same one in our logo. Every kid shakes hands with every other kid once. Add one more kid and count the handshakes.</p></div>
+    <ol class="ph-list"><li class="ph-item">
+        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="50.0" y2="92.0"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="50.0" cy="92.0" r="6.5"/></g></svg><figcaption>2 kids, 1 handshake</figcaption></figure>
         <div class="ph-text">
           <h3><span class="ph-num">1</span>Start with a puzzle</h3>
           <p>We do the kind of math nobody assigns: puzzles, games and problems worth arguing about. A good problem gets a kid talking before anyone has taught them a method, and the method means more once they have needed it.</p>
           <p class="ph-fact">Library events are a couple of hours of puzzles, games and problems, with free snacks and prizes.</p>
         </div>
       </li>
-      <li class="ph-item">
-        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="86.4" y2="71.0" pathLength="1" style="--d:0.00s"/><line x1="50.0" y1="8.0" x2="13.6" y2="71.0" pathLength="1" style="--d:0.05s"/><line x1="86.4" y1="71.0" x2="13.6" y2="71.0" pathLength="1" style="--d:0.10s"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="86.4" cy="71.0" r="6.5"/><circle cx="13.6" cy="71.0" r="6.5"/></g></svg><figcaption>3 kids, 3 handshakes</figcaption></figure>
+      
+<li class="ph-item">
+        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="86.4" y2="71.0"/><line x1="50.0" y1="8.0" x2="13.6" y2="71.0"/><line x1="86.4" y1="71.0" x2="13.6" y2="71.0"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="86.4" cy="71.0" r="6.5"/><circle cx="13.6" cy="71.0" r="6.5"/></g></svg><figcaption>3 kids, 3 handshakes</figcaption></figure>
         <div class="ph-text">
           <h3><span class="ph-num">2</span>The talent is already here</h3>
           <p>A local school eliminated its gifted program, and after that a kid around here who loved math had nowhere to take it. The talent stayed. The path went away. We think the ability in a rural county is the same as anywhere else. What it lacks is a harder problem and someone to work on it with.</p>
           <p class="ph-fact">Two students who come to the Puzzle Circle have been named National Math Stars.</p>
         </div>
       </li>
-      <li class="ph-item">
-        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="92.0" y2="50.0" pathLength="1" style="--d:0.00s"/><line x1="50.0" y1="8.0" x2="50.0" y2="92.0" pathLength="1" style="--d:0.05s"/><line x1="50.0" y1="8.0" x2="8.0" y2="50.0" pathLength="1" style="--d:0.10s"/><line x1="92.0" y1="50.0" x2="50.0" y2="92.0" pathLength="1" style="--d:0.15s"/><line x1="92.0" y1="50.0" x2="8.0" y2="50.0" pathLength="1" style="--d:0.20s"/><line x1="50.0" y1="92.0" x2="8.0" y2="50.0" pathLength="1" style="--d:0.25s"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="92.0" cy="50.0" r="6.5"/><circle cx="50.0" cy="92.0" r="6.5"/><circle cx="8.0" cy="50.0" r="6.5"/></g></svg><figcaption>4 kids, 6 handshakes</figcaption></figure>
+      
+<li class="ph-item">
+        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="92.0" y2="50.0"/><line x1="50.0" y1="8.0" x2="50.0" y2="92.0"/><line x1="50.0" y1="8.0" x2="8.0" y2="50.0"/><line x1="92.0" y1="50.0" x2="50.0" y2="92.0"/><line x1="92.0" y1="50.0" x2="8.0" y2="50.0"/><line x1="50.0" y1="92.0" x2="8.0" y2="50.0"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="92.0" cy="50.0" r="6.5"/><circle cx="50.0" cy="92.0" r="6.5"/><circle cx="8.0" cy="50.0" r="6.5"/></g></svg><figcaption>4 kids, 6 handshakes</figcaption></figure>
         <div class="ph-text">
           <h3><span class="ph-num">3</span>Free means free</h3>
           <p>No family pays for anything, and nobody who teaches is paid. Libraries lend the rooms. Every dollar we raise goes to books, competition fees and the ride to the test, and we publish the budget so anyone can check.</p>
           <p class="ph-fact">Cost to any family: $0. <a href="captains.html#budget">See the budget</a>.</p>
         </div>
       </li>
-      <li class="ph-item">
-        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="89.9" y2="37.0" pathLength="1" style="--d:0.00s"/><line x1="50.0" y1="8.0" x2="74.7" y2="84.0" pathLength="1" style="--d:0.05s"/><line x1="50.0" y1="8.0" x2="25.3" y2="84.0" pathLength="1" style="--d:0.10s"/><line x1="50.0" y1="8.0" x2="10.1" y2="37.0" pathLength="1" style="--d:0.15s"/><line x1="89.9" y1="37.0" x2="74.7" y2="84.0" pathLength="1" style="--d:0.20s"/><line x1="89.9" y1="37.0" x2="25.3" y2="84.0" pathLength="1" style="--d:0.25s"/><line x1="89.9" y1="37.0" x2="10.1" y2="37.0" pathLength="1" style="--d:0.30s"/><line x1="74.7" y1="84.0" x2="25.3" y2="84.0" pathLength="1" style="--d:0.35s"/><line x1="74.7" y1="84.0" x2="10.1" y2="37.0" pathLength="1" style="--d:0.40s"/><line x1="25.3" y1="84.0" x2="10.1" y2="37.0" pathLength="1" style="--d:0.45s"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="89.9" cy="37.0" r="6.5"/><circle cx="74.7" cy="84.0" r="6.5"/><circle cx="25.3" cy="84.0" r="6.5"/><circle cx="10.1" cy="37.0" r="6.5"/></g></svg><figcaption>5 kids, 10 handshakes</figcaption></figure>
+      
+<li class="ph-item">
+        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="89.9" y2="37.0"/><line x1="50.0" y1="8.0" x2="74.7" y2="84.0"/><line x1="50.0" y1="8.0" x2="25.3" y2="84.0"/><line x1="50.0" y1="8.0" x2="10.1" y2="37.0"/><line x1="89.9" y1="37.0" x2="74.7" y2="84.0"/><line x1="89.9" y1="37.0" x2="25.3" y2="84.0"/><line x1="89.9" y1="37.0" x2="10.1" y2="37.0"/><line x1="74.7" y1="84.0" x2="25.3" y2="84.0"/><line x1="74.7" y1="84.0" x2="10.1" y2="37.0"/><line x1="25.3" y1="84.0" x2="10.1" y2="37.0"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="89.9" cy="37.0" r="6.5"/><circle cx="74.7" cy="84.0" r="6.5"/><circle cx="25.3" cy="84.0" r="6.5"/><circle cx="10.1" cy="37.0" r="6.5"/></g></svg><figcaption>5 kids, 10 handshakes</figcaption></figure>
         <div class="ph-text">
           <h3><span class="ph-num">4</span>Students teach students</h3>
           <p>Our instructors are high school students from Albany and Athens. A kid learns differently from someone a few years older who was stuck on the same problem not long ago. New instructors learn alongside experienced ones, and Blake Regan of Ohio University, our official advisor, and other doctoral advisors guide the team.</p>
           <p class="ph-fact">More than a dozen volunteer instructors. <a href="team.html">Meet the team</a>.</p>
         </div>
       </li>
-      <li class="ph-item">
-        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="86.4" y2="29.0" pathLength="1" style="--d:0.00s"/><line x1="50.0" y1="8.0" x2="86.4" y2="71.0" pathLength="1" style="--d:0.05s"/><line x1="50.0" y1="8.0" x2="50.0" y2="92.0" pathLength="1" style="--d:0.10s"/><line x1="50.0" y1="8.0" x2="13.6" y2="71.0" pathLength="1" style="--d:0.15s"/><line x1="50.0" y1="8.0" x2="13.6" y2="29.0" pathLength="1" style="--d:0.20s"/><line x1="86.4" y1="29.0" x2="86.4" y2="71.0" pathLength="1" style="--d:0.25s"/><line x1="86.4" y1="29.0" x2="50.0" y2="92.0" pathLength="1" style="--d:0.30s"/><line x1="86.4" y1="29.0" x2="13.6" y2="71.0" pathLength="1" style="--d:0.35s"/><line x1="86.4" y1="29.0" x2="13.6" y2="29.0" pathLength="1" style="--d:0.40s"/><line x1="86.4" y1="71.0" x2="50.0" y2="92.0" pathLength="1" style="--d:0.45s"/><line x1="86.4" y1="71.0" x2="13.6" y2="71.0" pathLength="1" style="--d:0.50s"/><line x1="86.4" y1="71.0" x2="13.6" y2="29.0" pathLength="1" style="--d:0.55s"/><line x1="50.0" y1="92.0" x2="13.6" y2="71.0" pathLength="1" style="--d:0.60s"/><line x1="50.0" y1="92.0" x2="13.6" y2="29.0" pathLength="1" style="--d:0.65s"/><line x1="13.6" y1="71.0" x2="13.6" y2="29.0" pathLength="1" style="--d:0.70s"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="86.4" cy="29.0" r="6.5"/><circle cx="86.4" cy="71.0" r="6.5"/><circle cx="50.0" cy="92.0" r="6.5"/><circle cx="13.6" cy="71.0" r="6.5"/><circle cx="13.6" cy="29.0" r="6.5"/></g></svg><figcaption>6 kids, 15 handshakes</figcaption></figure>
+      
+<li class="ph-item">
+        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="86.4" y2="29.0"/><line x1="50.0" y1="8.0" x2="86.4" y2="71.0"/><line x1="50.0" y1="8.0" x2="50.0" y2="92.0"/><line x1="50.0" y1="8.0" x2="13.6" y2="71.0"/><line x1="50.0" y1="8.0" x2="13.6" y2="29.0"/><line x1="86.4" y1="29.0" x2="86.4" y2="71.0"/><line x1="86.4" y1="29.0" x2="50.0" y2="92.0"/><line x1="86.4" y1="29.0" x2="13.6" y2="71.0"/><line x1="86.4" y1="29.0" x2="13.6" y2="29.0"/><line x1="86.4" y1="71.0" x2="50.0" y2="92.0"/><line x1="86.4" y1="71.0" x2="13.6" y2="71.0"/><line x1="86.4" y1="71.0" x2="13.6" y2="29.0"/><line x1="50.0" y1="92.0" x2="13.6" y2="71.0"/><line x1="50.0" y1="92.0" x2="13.6" y2="29.0"/><line x1="13.6" y1="71.0" x2="13.6" y2="29.0"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="86.4" cy="29.0" r="6.5"/><circle cx="86.4" cy="71.0" r="6.5"/><circle cx="50.0" cy="92.0" r="6.5"/><circle cx="13.6" cy="71.0" r="6.5"/><circle cx="13.6" cy="29.0" r="6.5"/></g></svg><figcaption>6 kids, 15 handshakes</figcaption></figure>
         <div class="ph-text">
           <h3><span class="ph-num">5</span>Anyone can walk in</h3>
           <p>You don't need to be a "math kid," sign up, or have come before. If your child is anywhere between bored in math class and obsessed with it, there is a seat. Bring a friend. Grown-ups are welcome at the table too.</p>
           <p class="ph-fact">Sign-up for library events: none. Just turn up.</p>
         </div>
       </li>
-      <li class="ph-item">
-        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="82.8" y2="23.8" pathLength="1" style="--d:0.00s"/><line x1="50.0" y1="8.0" x2="90.9" y2="59.3" pathLength="1" style="--d:0.05s"/><line x1="50.0" y1="8.0" x2="68.2" y2="87.8" pathLength="1" style="--d:0.10s"/><line x1="50.0" y1="8.0" x2="31.8" y2="87.8" pathLength="1" style="--d:0.15s"/><line x1="50.0" y1="8.0" x2="9.1" y2="59.3" pathLength="1" style="--d:0.20s"/><line x1="50.0" y1="8.0" x2="17.2" y2="23.8" pathLength="1" style="--d:0.25s"/><line x1="82.8" y1="23.8" x2="90.9" y2="59.3" pathLength="1" style="--d:0.30s"/><line x1="82.8" y1="23.8" x2="68.2" y2="87.8" pathLength="1" style="--d:0.35s"/><line x1="82.8" y1="23.8" x2="31.8" y2="87.8" pathLength="1" style="--d:0.40s"/><line x1="82.8" y1="23.8" x2="9.1" y2="59.3" pathLength="1" style="--d:0.45s"/><line x1="82.8" y1="23.8" x2="17.2" y2="23.8" pathLength="1" style="--d:0.50s"/><line x1="90.9" y1="59.3" x2="68.2" y2="87.8" pathLength="1" style="--d:0.55s"/><line x1="90.9" y1="59.3" x2="31.8" y2="87.8" pathLength="1" style="--d:0.60s"/><line x1="90.9" y1="59.3" x2="9.1" y2="59.3" pathLength="1" style="--d:0.65s"/><line x1="90.9" y1="59.3" x2="17.2" y2="23.8" pathLength="1" style="--d:0.70s"/><line x1="68.2" y1="87.8" x2="31.8" y2="87.8" pathLength="1" style="--d:0.75s"/><line x1="68.2" y1="87.8" x2="9.1" y2="59.3" pathLength="1" style="--d:0.80s"/><line x1="68.2" y1="87.8" x2="17.2" y2="23.8" pathLength="1" style="--d:0.85s"/><line x1="31.8" y1="87.8" x2="9.1" y2="59.3" pathLength="1" style="--d:0.90s"/><line x1="31.8" y1="87.8" x2="17.2" y2="23.8" pathLength="1" style="--d:0.95s"/><line x1="9.1" y1="59.3" x2="17.2" y2="23.8" pathLength="1" style="--d:1.00s"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="82.8" cy="23.8" r="6.5"/><circle cx="90.9" cy="59.3" r="6.5"/><circle cx="68.2" cy="87.8" r="6.5"/><circle cx="31.8" cy="87.8" r="6.5"/><circle cx="9.1" cy="59.3" r="6.5"/><circle cx="17.2" cy="23.8" r="6.5"/></g></svg><figcaption>7 kids, 21 handshakes</figcaption></figure>
+      
+<li class="ph-item">
+        <figure class="ph-fig"><svg class="ph-graph" viewBox="0 0 100 100" aria-hidden="true"><g class="ph-lines"><line x1="50.0" y1="8.0" x2="82.8" y2="23.8"/><line x1="50.0" y1="8.0" x2="90.9" y2="59.3"/><line x1="50.0" y1="8.0" x2="68.2" y2="87.8"/><line x1="50.0" y1="8.0" x2="31.8" y2="87.8"/><line x1="50.0" y1="8.0" x2="9.1" y2="59.3"/><line x1="50.0" y1="8.0" x2="17.2" y2="23.8"/><line x1="82.8" y1="23.8" x2="90.9" y2="59.3"/><line x1="82.8" y1="23.8" x2="68.2" y2="87.8"/><line x1="82.8" y1="23.8" x2="31.8" y2="87.8"/><line x1="82.8" y1="23.8" x2="9.1" y2="59.3"/><line x1="82.8" y1="23.8" x2="17.2" y2="23.8"/><line x1="90.9" y1="59.3" x2="68.2" y2="87.8"/><line x1="90.9" y1="59.3" x2="31.8" y2="87.8"/><line x1="90.9" y1="59.3" x2="9.1" y2="59.3"/><line x1="90.9" y1="59.3" x2="17.2" y2="23.8"/><line x1="68.2" y1="87.8" x2="31.8" y2="87.8"/><line x1="68.2" y1="87.8" x2="9.1" y2="59.3"/><line x1="68.2" y1="87.8" x2="17.2" y2="23.8"/><line x1="31.8" y1="87.8" x2="9.1" y2="59.3"/><line x1="31.8" y1="87.8" x2="17.2" y2="23.8"/><line x1="9.1" y1="59.3" x2="17.2" y2="23.8"/></g><g class="ph-dots"><circle cx="50.0" cy="8.0" r="6.5"/><circle cx="82.8" cy="23.8" r="6.5"/><circle cx="90.9" cy="59.3" r="6.5"/><circle cx="68.2" cy="87.8" r="6.5"/><circle cx="31.8" cy="87.8" r="6.5"/><circle cx="9.1" cy="59.3" r="6.5"/><circle cx="17.2" cy="23.8" r="6.5"/></g></svg><figcaption>7 kids, 21 handshakes</figcaption></figure>
         <div class="ph-text">
           <h3><span class="ph-num">6</span>Then a harder problem</h3>
           <p>Once a kid is hooked, they should have somewhere to go. Math Captains stays small on purpose so every student gets real attention, and each session is a little harder than the last. For most of them, Math Kangaroo will be the first competition they have entered.</p>
@@ -108,154 +113,25 @@
         </div>
       </li>
       </ol>
-    </div>
-  </section>
-
-  <section class="sec" id="next" aria-labelledby="next-h">
-    <span class="tag l" aria-hidden="true">If this sounds right</span>
-    <span class="tag r" aria-hidden="true">Come find us</span>
-    <div class="in g-split">
-      <div class="g-prose">
-        <h2 class="h2" id="next-h">If this sounds right to you</h2>
-        <p class="lede">Bring your kid to a library event, teach at one, or help pay for the books.</p>
-      </div>
-      <div class="ph-links">
-        <a class="btn paper" href="index.html#join">Join us</a>
-        <a class="btn ghost" href="index.html#help">Help out</a>
-        <a class="btn ghost" href="donate.html">Donate</a>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
+<section class="band" id="next" aria-labelledby="next-h" style="padding-top:0">
+  <div class="wrap"><div class="cta"><div class="stack-sm"><h2 id="next-h">If this sounds right to you</h2><p class="lede">Bring your kid to a library event, teach at one, or help pay for the books.</p></div><div class="row"><a class="btn" href="index.html#join">Join us</a><a class="btn ghost" href="index.html#help">Help out</a><a class="btn ghost" href="donate.html">Donate</a></div></div></div>
+</section>
 </main>
-
 <footer>
-  <svg class="foothills strip" data-seed="291" aria-hidden="true"></svg>
-  <div class="in">
+  <svg class="ridges" data-seed="131" data-layers="foot" aria-hidden="true"></svg>
+  <div class="wrap">
     <div>
       <p class="name">Appalachian Puzzle Circle</p>
       <p>Albany, Ohio. Free math, run by student volunteers, for any kid in Athens County who wants it.</p>
       <p class="legal"><a href="privacy.html">Privacy</a><a href="privacy.html#cookies">Cookies</a><a href="privacy.html#children">Children's privacy</a><a href="terms.html">Terms</a></p>
+      <p class="credit">Supported by the Nelsonville Community Foundation of the Foundation for Appalachian Ohio.</p>
     </div>
-    <p><a href="index.html">Back to the handshake puzzle</a></p>
+    <p><a href="index.html">Back to the front page</a></p>
   </div>
 </footer>
+<script src="site.js?v=3a"></script>
 
-<script src="site.js?v=c341c76e"></script>
-<script>
-(() => {
-  const go = () => { window.PC.setVW(); window.PC.measureCap(); window.PC.fitTitles(); window.PC.drawStrips(); };
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(go, 120); });
-  (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('100px "Bowlby One"').then(() => document.fonts.ready), new Promise(r => setTimeout(r, 1500))]).then(go) : go();
-})();
-</script>
-<script>
-(() => {
-  const items = document.querySelectorAll('.ph-item');
-  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { items.forEach(i => i.classList.add('in-view')); return; }
-  document.documentElement.classList.add('ph-anim');
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
-  items.forEach(i => io.observe(i));
-})();
-</script>
-<script id="pillar-js">
-(() => {
-  const wrap = document.querySelector('.colonnade'); if (!wrap) return;
-  const svgs = [...wrap.querySelectorAll('.col-svg')];
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NS = 'http://www.w3.org/2000/svg';
-  let H = 0, top0 = 0, built = false, clips = [], leaves = [];
-  const f = n => n.toFixed(1);
-
-  // outline Ionic capital in a 120 x 64 box
-  const capital = () => {
-    let d = '';
-    d += '<rect x="4" y="2" width="112" height="9" rx="1"/>';
-    d += '<path d="M6 11 L114 11 M10 11 Q8 15 8 18 M110 11 Q112 15 112 18"/>';
-    d += '<path d="M22 20 Q60 26 98 20"/>';
-    const spiral = (cx, cy, r0, sg) => { let p = ''; for (let k = 0; k <= 120; k++) { const t = k / 120, a = sg * t * 2.6 * 2 * Math.PI - sg * Math.PI / 2, r = r0 * (1 - .84 * t); p += (k ? ' L' : 'M') + f(cx + sg * r * Math.cos(a)) + ' ' + f(cy + r * Math.sin(a)); } return p; };
-    d += `<circle cx="20" cy="30" r="15"/><circle cx="100" cy="30" r="15"/>`;
-    d += `<path class="vol" pathLength="1" d="${spiral(20, 30, 13, 1)}"/><path class="vol" pathLength="1" d="${spiral(100, 30, 13, -1)}"/>`;
-    d += '<circle cx="20" cy="30" r="2"/><circle cx="100" cy="30" r="2"/>';
-    for (let i = 0; i < 5; i++) { const x = 40 + i * 10; d += `<path d="M${x - 3.6} 33 Q${x} 24 ${x + 3.6} 33 Q${x} 40 ${x - 3.6} 33Z"/><path d="M${x + 5} 30 L${x + 5} 38"/>`; }
-    d += '<path d="M35 42 L85 42"/>';
-    d += '<rect x="16" y="46" width="88" height="6" rx="3"/>';
-    for (let i = 0; i < 15; i++) { const x = 20 + i * 5.7; d += i % 2 ? `<circle cx="${f(x)}" cy="58" r="1.1"/>` : `<ellipse cx="${f(x)}" cy="58" rx="2.4" ry="2.2"/>`; }
-    d += '<path d="M16 62 L104 62"/>';
-    return d;
-  };
-  // outline Attic base in a 120 x 44 box (top edge at y=0)
-  const base = () => '<path d="M16 0 L104 0"/><rect x="12" y="0" width="96" height="9" rx="4.5"/><path d="M15 9 Q20 13 15 17 M105 9 Q100 13 105 17 M15 17 L105 17"/><rect x="6" y="17" width="108" height="12" rx="6"/><rect x="2" y="29" width="116" height="13"/><path d="M8 35 L112 35" opacity=".5"/>';
-
-  const build = () => {
-    const nav = document.querySelector('.nav'), head = document.querySelector('header'), foot = document.querySelector('footer');
-    const docH = document.documentElement.scrollHeight;
-    top0 = nav.getBoundingClientRect().bottom + scrollY + 14;
-    H = docH - top0 - 14;
-    wrap.style.top = top0 + 'px'; wrap.style.height = H + 'px';
-    const headB = head.getBoundingClientRect().bottom + scrollY - top0, footT = foot.getBoundingClientRect().top + scrollY - top0;
-    clips = []; leaves = [];
-    svgs.forEach((svg, si) => {
-      const W = svg.clientWidth; if (!W) return;
-      const k = W / 120, capH = 64 * k, baseH = 44 * k, sx0 = 16 * k, sx1 = 104 * k, sw = sx1 - sx0;
-      const shaftTop = capH, shaftBot = H - baseH;
-      svg.setAttribute('viewBox', `0 0 ${f(W)} ${f(H)}`); svg.setAttribute('height', H);
-      const id = 'c' + si;
-      const pct = v => (Math.max(0, Math.min(1, v / H)) * 100).toFixed(3) + '%';
-      let g = `<defs><linearGradient id="${id}g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="${f(H)}">
-        <stop offset="0" stop-color="var(--col-on-dark)"/><stop offset="${pct(headB)}" stop-color="var(--col-on-dark)"/>
-        <stop offset="${pct(headB)}" stop-color="var(--col-line)"/><stop offset="${pct(footT)}" stop-color="var(--col-line)"/>
-        <stop offset="${pct(footT)}" stop-color="var(--col-on-dark)"/><stop offset="1" stop-color="var(--col-on-dark)"/></linearGradient>
-        <clipPath id="${id}k"><rect class="reveal" x="-40" y="0" width="${f(W + 80)}" height="${calm ? f(H) : f(capH + 40)}"/></clipPath></defs>`;
-      g += `<g class="col-lines" stroke="url(#${id}g)" fill="none" stroke-linecap="round" stroke-linejoin="round">`;
-      g += `<g class="cap" transform="scale(${k.toFixed(4)})" stroke-width="${(1.3 / k).toFixed(3)}">${capital()}</g>`;
-      g += `<g clip-path="url(#${id}k)">`;
-      // shaft edges and flutes
-      g += `<path stroke-width="1.6" d="M${f(sx0)} ${f(shaftTop)} L${f(sx0)} ${f(shaftBot)} M${f(sx1)} ${f(shaftTop)} L${f(sx1)} ${f(shaftBot)}"/>`;
-      const fl = 6; let fd = '';
-      for (let i = 1; i < fl; i++) { const x = sx0 + sw * i / fl; fd += `M${f(x)} ${f(shaftTop + 10 * k)} L${f(x)} ${f(shaftBot - 10 * k)} `; }
-      g += `<path stroke-width=".9" opacity=".55" d="${fd}"/>`;
-      // flute end arcs and drum joints
-      let jd = '';
-      for (let i = 0; i < fl; i++) { const a = sx0 + sw * i / fl, b = sx0 + sw * (i + 1) / fl; jd += `M${f(a)} ${f(shaftTop + 10 * k)} Q${f((a + b) / 2)} ${f(shaftTop + 4 * k)} ${f(b)} ${f(shaftTop + 10 * k)} M${f(a)} ${f(shaftBot - 10 * k)} Q${f((a + b) / 2)} ${f(shaftBot - 4 * k)} ${f(b)} ${f(shaftBot - 10 * k)} `; }
-      const drum = Math.max(380, innerHeight * .7);
-      for (let y = shaftTop + drum; y < shaftBot - drum * .4; y += drum) jd += `M${f(sx0)} ${f(y)} L${f(sx1)} ${f(y)} `;
-      g += `<path stroke-width="1" opacity=".75" d="${jd}"/>`;
-      // vine
-      const amp = sw * .42, cx = W / 2, per = Math.max(150, W * 2.6), ph = si ? Math.PI : 0;
-      let vd = ''; const N = Math.ceil((shaftBot - shaftTop) / 5);
-      for (let i = 0; i <= N; i++) { const y = shaftTop + (i / N) * (shaftBot - shaftTop); vd += (i ? ' L' : 'M') + f(cx + amp * Math.sin((y - shaftTop) / per * 2 * Math.PI + ph)) + ' ' + f(y); }
-      g += `<path class="vine" stroke-width="1.4" d="${vd}"/>`;
-      const L = Math.max(10, W * .2), step = per / 3;
-      let lv = '';
-      for (let y = shaftTop + step * .5, i = 0; y < shaftBot - 8; y += step, i++) {
-        const t = (y - shaftTop) / per * 2 * Math.PI + ph, x = cx + amp * Math.sin(t), slope = amp * 2 * Math.PI / per * Math.cos(t);
-        const side = i % 2 ? 1 : -1, ang = Math.atan2(1, slope) * 180 / Math.PI - 90 + side * 55;
-        lv += `<g class="leaf" data-y="${f(y)}" transform="translate(${f(x)} ${f(y)}) rotate(${f(ang)})"><g class="li" style="animation-delay:${(-i * .6).toFixed(1)}s"><path stroke-width="1.1" d="M0 0 Q${f(L * .42)} ${f(-L * .4)} 0 ${f(-L)} Q${f(-L * .42)} ${f(-L * .4)} 0 0Z M0 -2 L0 ${f(-L * .8)}"/>${i % 4 === 1 ? `<circle stroke-width="1.1" cx="${f(side * L * .38)}" cy="${f(-L * .15)}" r="${f(L * .15)}"/>` : ''}</g></g>`;
-      }
-      g += lv;
-      g += `<g transform="translate(0 ${f(shaftBot)}) scale(${k.toFixed(4)})" stroke-width="${(1.3 / k).toFixed(3)}">${base()}</g>`;
-      g += '</g></g>';
-      svg.innerHTML = g;
-      clips.push(svg.querySelector('.reveal'));
-      leaves.push(...svg.querySelectorAll('.leaf'));
-    });
-    built = true; paint();
-  };
-  let shown = 0;
-  const paint = () => {
-    if (!built) return;
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 40;
-    const target = calm || atEnd ? H : Math.min(H, Math.max(shown, scrollY + innerHeight * .92 - top0));
-    shown = target;
-    clips.forEach(r => r && r.setAttribute('height', target.toFixed(1)));
-    leaves.forEach(l => l.classList.toggle('on', +l.dataset.y < target - 6));
-  };
-  let raf = 0;
-  addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; paint(); }); }, { passive: true });
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { shown = 0; build(); }, 160); });
-  const start = () => { build(); requestAnimationFrame(() => document.body.classList.add('cols-in')); };
-  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1200))]) : Promise.resolve()).then(() => setTimeout(start, 60));
-})();
-</script>
 </body>
 </html>

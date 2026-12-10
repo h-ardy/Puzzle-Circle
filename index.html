@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-wXxmK2ph04IP8PhFVRNh1Axp3V5WWU3pEiTrp7HKAyI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4vjCGqW9P7JfSPJ7BIzdlpjDXadxBRnWqsEZwodfbFI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Appalachian Puzzle Circle</title>
+<meta name="claude:search" content="Website of a free, student-run math program for elementary kids in a rural county. The front page has an interactive handshake puzzle, event photos, first-year numbers, an FAQ and a sign-up form. Clean white layout with wooded hills drawn along the top and bottom.">
 <meta name="description" content="Free math puzzles, games and competitions for kids in Athens County, Ohio. Run by student volunteers.">
 <link rel="canonical" href="https://appalachianpuzzlecircles.com/">
 <meta property="og:type" content="website">
@@ -19,282 +20,298 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#B8451F">
-<link rel="stylesheet" href="site.css?v=275f332a">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="site.css?v=3a">
+<style>
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(#fff 50%,#F2F6F3)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(170px,17vw,240px)}
+.hero h1{font-size:clamp(46px,7vw,88px)}
+.hero .say{display:grid;gap:2px;margin-top:22px;font:600 clamp(20px,2vw,24px)/1.35 var(--head)}
+.hero .say span:nth-child(2){color:var(--green)}.hero .say span:nth-child(3){color:var(--rust)}
+.hero .row{margin-top:28px}
+.hero .next{margin-top:22px;font-size:16px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.hs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px);box-shadow:0 18px 40px rgba(21,32,28,.07)}
+.hs .q{font:600 19px/1.35 var(--body);max-width:36ch}
+.ring{position:relative;width:min(100%,380px);aspect-ratio:1;margin:18px auto 6px}
+.ring .disc{position:absolute;inset:6%;border-radius:50%;background:var(--gold-l);border:2px solid var(--ink)}
+.ring svg.chords{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.chords line{stroke:var(--ink);stroke-linecap:round}
+.chords line.mine{stroke-width:1.15;stroke:var(--green)}
+.chords line.auto{stroke-width:.8;opacity:.6}
+.chords line.rubber{stroke-dasharray:3 3;stroke-width:1;opacity:.9}
+.dot{position:absolute;width:54px;height:54px;transform:translate(-50%,-50%);border:0;padding:0;background:transparent;cursor:pointer;touch-action:none;border-radius:50%;overflow:visible}
+.dot:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.dot .kid{position:absolute;left:50%;top:50%;width:58px;height:auto;transform:translate(-50%,-56%);transition:transform .2s;overflow:visible;pointer-events:none}
+.dot:hover .kid,.dot.sel .kid{transform:translate(-50%,-64%)}
+.kid .arm{transition:transform .25s;transform-box:view-box}
+.kid .arm.l{transform-origin:12.5px 31px}.kid .arm.r{transform-origin:27.5px 31px}
+.dot.sel .kid .arm.l,.dot.full .kid .arm.l{transform:rotate(140deg)}
+.dot.sel .kid .arm.r,.dot.full .kid .arm.r{transform:rotate(-140deg)}
+.kid .shadow{fill:var(--ink);opacity:.15}
+.tally{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.count{display:flex;align-items:baseline;gap:10px;font:700 44px/1 var(--head)}
+.count small{font:600 16px var(--body);color:var(--muted)}
+.status{color:var(--muted);font-size:16px;min-height:3em}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:420px){.dot{width:44px;height:44px}.dot .kid{width:46px}}
+/* supporters: a slow rotating strip */
+.sup{border-bottom:1px solid var(--line)}
+.sup .wrap{display:flex;align-items:center;gap:16px 32px;padding-top:22px;padding-bottom:22px}
+.sup h2{flex:none;font:600 15px var(--body);color:var(--muted)}
+.sup-view{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.sup-track{display:flex;width:max-content;animation:sup 38s linear infinite}
+.sup-view:hover .sup-track,.sup-view:focus-within .sup-track{animation-play-state:paused}
+.sup ul{display:flex;gap:56px;list-style:none;margin:0;padding:0 28px}
+.sup a{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none;white-space:nowrap}
+.sup img{width:40px;height:40px;object-fit:contain}
+.sup b{display:block;font:600 16px/1.2 var(--body)}.sup span{font-size:14px;color:var(--muted)}
+@keyframes sup{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.sup-track{width:auto}.sup ul[aria-hidden]{display:none}.sup ul{flex-wrap:wrap;gap:16px 40px}.sup ul li.rep{display:none}}
+@media (max-width:640px){.sup .wrap{flex-direction:column;align-items:flex-start}.sup-view{width:100%}}
+/* reel */
+.reel{display:grid;grid-template-columns:1.5fr 1fr 1.3fr 1fr 1.3fr;gap:12px;height:clamp(180px,22vw,300px)}
+.reel a{display:block;border-radius:var(--r);overflow:hidden;background:var(--soft)}
+.reel img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.reel a:hover img{transform:scale(1.03)}
+@media (max-width:760px){.reel{grid-template-columns:repeat(2,minmax(0,1fr));height:auto}.reel a{aspect-ratio:4/3}.reel a:first-child{grid-column:span 2;aspect-ratio:16/9}}
+.reel-cap{margin-top:14px;color:var(--muted);font-size:15px}
+/* numbers */
+.events{margin-top:clamp(36px,5vw,56px);display:grid;gap:10px}
+.events h3{font-size:18px}
+/* ways */
+.ways{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:stretch}
+.way{display:grid;grid-template-rows:auto 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+.way .ph{aspect-ratio:16/10;overflow:hidden}.way .ph img{width:100%;height:100%;object-fit:cover}
+.way .tx{padding:clamp(20px,2.6vw,30px);display:grid;gap:14px;align-content:start}
+.step{font:600 14px var(--body);color:var(--rust)}
+.facts{display:grid;gap:0;margin:4px 0 0;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.facts dt{font:600 15px var(--body);color:var(--muted)}.facts dd{margin:0}
+.arrow{display:grid;place-items:center;color:var(--green)}
+.arrow svg{width:44px;height:44px}
+.hl{font:700 17px var(--body);color:var(--ink);border-left:3px solid var(--gold);padding-left:12px}
+@media (max-width:860px){.ways{grid-template-columns:minmax(0,1fr)}.arrow svg{transform:rotate(90deg)}}
+/* why */
+.why-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.quote{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/3}
+.quote img{width:100%;height:100%;object-fit:cover}
+.quote blockquote{position:absolute;left:0;right:0;bottom:0;margin:0;padding:60px 26px 22px;background:linear-gradient(transparent,rgba(16,24,34,.86));color:#fff;font:600 clamp(19px,2vw,23px)/1.35 var(--head)}
+.why-grid .tline{--n:1;grid-template-columns:minmax(0,1fr);padding-left:36px;gap:22px}
+.why-grid .tline::before{left:9px;right:auto;top:8px;bottom:8px;width:2px;height:auto}
+.why-grid .tline li{padding-top:0}.why-grid .tline li::before{left:-36px}
+.why-grid .tline h3{font-size:20px}
+.stars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:28px;padding-top:22px;border-top:1px solid var(--line)}
+.stars .bigfig{color:var(--green)}
+.stars p+p{color:var(--muted);font-size:16px;margin-top:6px}
+@media (max-width:860px){.why-grid{grid-template-columns:minmax(0,1fr)}}
+.people{margin-top:clamp(40px,5vw,60px)}
+.people .grid3>div{border-top:2px solid var(--ink);padding-top:14px;display:grid;gap:6px}
+.people dt{font:600 19px var(--body)}.people dd{margin:0;color:var(--muted)}
+/* help */
+.help h3{font-size:24px;margin-bottom:10px}
+.help .money{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:6px 0 14px}
+.help .money .bigfig{color:var(--green)}
+/* join */
+.join{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,64px);align-items:start}
+.join .mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px;font:600 18px var(--body)}
+.join .mail code{font:inherit}
+.formcard{background:#fff;border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,34px)}
+@media (max-width:860px){.join{grid-template-columns:minmax(0,1fr)}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 200 180" aria-hidden="true"><g stroke="#15201C" stroke-width="12" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="23" fill="#E3B341"/></svg><span>Appalachian<br>Puzzle Circle</span></a>
+    <nav aria-label="Main"><ul class="nav"><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li></ul></nav>
+    <a class="btn sm joinlink" href="#join">Join us</a>
+    <details class="mnav"><summary aria-label="Menu">Menu</summary><ul><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li><li><a href="#join">Join us</a></li></ul></details>
+  </div>
+</header>
+<main id="main">
 
-<header class="hero-wrap" id="top">
-  <div class="hero" id="hero">
-    <div class="frame" id="frame">
-      <svg class="grain" aria-hidden="true"><filter id="gr"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#gr)"/></svg>
-
-      <nav class="nav" aria-label="Main">
-        <a class="brand" href="#top">
-          <svg class="mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="#FBF1DE" stroke-width="11" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#5E9C82"><circle cx="100" cy="20" r="21"/><circle cx="22" cy="158" r="21"/><circle cx="178" cy="158" r="21"/></g><circle cx="100" cy="112" r="23" fill="#E5A727"/></svg>
-          <span>Appalachian<br>Puzzle Circle</span>
-        </a>
-        <ul>
-          <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li>
-          <li><a href="captains.html">Captains</a></li>
-          <li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="#faq">FAQ</a></li>
-          <li><a href="donate.html">Donate</a></li>
-        </ul>
-        <a class="btn joinbtn" href="#join"><span class="jb-eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span><span class="jb-text">Join us</span></a>
-      </nav>
-      <ul class="mnav" aria-label="Sections">
-        <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li>
-      </ul>
-
-      <div class="siderule l" aria-hidden="true"></div>
-      <div class="siderule r" aria-hidden="true"></div>
-      <span class="side l" style="top:calc(250 * var(--u))" aria-hidden="true">Albany, Ohio</span>
-      <span class="side l" style="top:calc(660 * var(--u))" aria-hidden="true">Wells and Nelsonville libraries</span>
-      <span class="side r" style="top:calc(250 * var(--u))" aria-hidden="true">Athens County</span>
-      <span class="side r" style="top:calc(660 * var(--u))" aria-hidden="true">Free for every family</span>
-
-      <svg class="hills back" id="hillsBack" aria-hidden="true"></svg>
-
-      <h1 class="vh">Appalachian Puzzle Circle: free math puzzles for kids in Athens County, Ohio</h1>
-      <div class="tl tl1" aria-hidden="true"><svg><text>FREE MATH</text></svg></div>
-      <div class="tl tl2" aria-hidden="true"><svg><text>FOREVER</text></svg></div>
-
-      <svg class="hills front" id="hillsFront" aria-hidden="true"></svg>
-
-      <div class="brief" id="brief">
-        <p class="q">Ten kids meet at the library. Every kid shakes hands with every other kid once.</p>
-      </div>
-
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <div>
+      <h1 id="hero-h">Free math, forever.<span class="vh"> Appalachian Puzzle Circle: free math puzzles for kids in Athens County, Ohio</span></h1>
+      <p class="say"><span>Free math for any kid in Athens County.</span><span>Students teach it.</span><span>Nobody pays.</span></p>
+      <div class="row"><a class="btn" href="#join">Get the next date by email</a><a class="btn ghost" href="puzzles.html">Try a puzzle</a></div>
+      <p class="next"><span><strong style="color:var(--ink)">Free snacks and prizes</strong> at every library event. Next date coming soon. <a href="#join">Get it by email</a></span></p>
+    </div>
+    <div class="hs">
+      <p class="q" id="brief">Ten kids meet at the library. Every kid shakes hands with every other kid once.</p>
       <div class="ring" id="ring" role="group" aria-label="Handshake puzzle: ten kids in a circle">
         <div class="disc"></div>
         <svg class="chords" id="chords" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
       </div>
-
       <div class="tally" id="tally">
         <p class="count" aria-live="polite"><span id="count">0</span><small id="countLabel">handshakes so far</small></p>
         <p class="status" id="status" aria-live="polite">Guess how many first. Then drag from kid to kid, or tap two kids.</p>
         <div class="row">
-          <button class="btn ghost" type="button" id="reset">Start over</button>
-          <button class="btn" type="button" id="drawRest">Draw the rest</button>
+          <button class="btn ghost sm" type="button" id="reset">Start over</button>
+          <button class="btn sm" type="button" id="drawRest">Draw the rest</button>
         </div>
       </div>
-
-      <div class="snaps" id="snaps">
-        <a class="snap-link" href="gallery.html">
-          <span class="snap s1"><img src="gallery/albany-1-sm.jpg" width="800" height="604" alt="Kids and volunteers stand together in a library meeting room holding a handmade Albany Puzzle Circle sign" fetchpriority="high"></span>
-          <span class="snap s2"><img src="gallery/albany-4-sm.jpg" width="600" height="800" alt="Kids bent over puzzle sheets at a library table while volunteers help"></span>
-          <span class="snap s3"><img src="gallery/albany-2-sm.jpg" width="800" height="600" alt="A paper sign reading Albany Puzzle Circle hangs over the door of a meeting room full of kids at puzzle tables"></span>
-          <span class="vh">See more photos in the gallery</span>
-        </a>
-        <p class="sticker">Free snacks and prizes</p>
-        <p class="next">At every library event. Next date coming soon. <a href="#join">Get it by email</a></p>
-      </div>
-
-      <canvas class="leaves" id="leaves" aria-hidden="true"></canvas>
     </div>
   </div>
-</header>
+  <svg class="ridges" data-seed="11" aria-hidden="true"></svg>
+</section>
 
-<main id="main" class="page">
-  <section class="supporters" aria-labelledby="sp-h">
-    <h2 class="sp-label" id="sp-h">Supported by</h2>
-    <div class="sp-viewport">
-      <ul class="sp-track"><li><a class="sp-link" href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener"><img class="sp-logo" src="logos/ncf-mark.png" width="118" height="116" alt="" decoding="async"><span class="sp-name">Nelsonville Community Foundation</span><span class="sp-role">Funding</span><span class="vh"> (opens in a new tab)</span></a><svg class="sp-mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="currentColor" stroke-width="14" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="22" fill="#E3B341"/></svg></li><li><a class="sp-link" href="https://melodies4medicine.org/" target="_blank" rel="noopener"><img class="sp-logo" src="logos/m4m-mark.png" width="123" height="128" alt="" decoding="async"><span class="sp-name">Melodies 4 Medicine</span><span class="sp-role">Partner</span><span class="vh"> (opens in a new tab)</span></a><svg class="sp-mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="currentColor" stroke-width="14" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="22" fill="#E3B341"/></svg></li><li><a class="sp-link" href="https://www.myacpl.org/" target="_blank" rel="noopener"><img class="sp-logo" src="logos/acpl-mark.png" width="152" height="152" alt="" decoding="async"><span class="sp-name">Athens County Public Libraries</span><span class="sp-role">Wells and Nelsonville libraries</span><span class="vh"> (opens in a new tab)</span></a><svg class="sp-mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="currentColor" stroke-width="14" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="22" fill="#E3B341"/></svg></li></ul>
-      <ul class="sp-track sp-copy" aria-hidden="true"><li><a class="sp-link" href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener" tabindex="-1"><img class="sp-logo" src="logos/ncf-mark.png" width="118" height="116" alt="" decoding="async"><span class="sp-name">Nelsonville Community Foundation</span><span class="sp-role">Funding</span><span class="vh"> (opens in a new tab)</span></a><svg class="sp-mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="currentColor" stroke-width="14" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="22" fill="#E3B341"/></svg></li><li><a class="sp-link" href="https://melodies4medicine.org/" target="_blank" rel="noopener" tabindex="-1"><img class="sp-logo" src="logos/m4m-mark.png" width="123" height="128" alt="" decoding="async"><span class="sp-name">Melodies 4 Medicine</span><span class="sp-role">Partner</span><span class="vh"> (opens in a new tab)</span></a><svg class="sp-mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="currentColor" stroke-width="14" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="22" fill="#E3B341"/></svg></li><li><a class="sp-link" href="https://www.myacpl.org/" target="_blank" rel="noopener" tabindex="-1"><img class="sp-logo" src="logos/acpl-mark.png" width="152" height="152" alt="" decoding="async"><span class="sp-name">Athens County Public Libraries</span><span class="sp-role">Wells and Nelsonville libraries</span><span class="vh"> (opens in a new tab)</span></a><svg class="sp-mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="currentColor" stroke-width="14" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="22" fill="#E3B341"/></svg></li></ul>
-    </div>
-  </section>
+<section class="sup" aria-labelledby="sp-h">
+  <div class="wrap"><h2 id="sp-h">Supported by</h2><div class="sup-view"><div class="sup-track"><ul><li><a href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener"><img src="logos/ncf-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Nelsonville Community Foundation</b><span>Funding</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://melodies4medicine.org/" target="_blank" rel="noopener"><img src="logos/m4m-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Melodies 4 Medicine</b><span>Partner</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.myacpl.org/" target="_blank" rel="noopener"><img src="logos/acpl-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Athens County Public Libraries</b><span>Wells and Nelsonville libraries</span></span><span class="vh"> (opens in a new tab)</span></a></li><li class="rep" aria-hidden="true"><a tabindex="-1" href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener"><img src="logos/ncf-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Nelsonville Community Foundation</b><span>Funding</span></span><span class="vh"> (opens in a new tab)</span></a></li><li class="rep" aria-hidden="true"><a tabindex="-1" href="https://melodies4medicine.org/" target="_blank" rel="noopener"><img src="logos/m4m-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Melodies 4 Medicine</b><span>Partner</span></span><span class="vh"> (opens in a new tab)</span></a></li><li class="rep" aria-hidden="true"><a tabindex="-1" href="https://www.myacpl.org/" target="_blank" rel="noopener"><img src="logos/acpl-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Athens County Public Libraries</b><span>Wells and Nelsonville libraries</span></span><span class="vh"> (opens in a new tab)</span></a></li></ul><ul aria-hidden="true"><li><a tabindex="-1" href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener"><img src="logos/ncf-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Nelsonville Community Foundation</b><span>Funding</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://melodies4medicine.org/" target="_blank" rel="noopener"><img src="logos/m4m-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Melodies 4 Medicine</b><span>Partner</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://www.myacpl.org/" target="_blank" rel="noopener"><img src="logos/acpl-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Athens County Public Libraries</b><span>Wells and Nelsonville libraries</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener"><img src="logos/ncf-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Nelsonville Community Foundation</b><span>Funding</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://melodies4medicine.org/" target="_blank" rel="noopener"><img src="logos/m4m-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Melodies 4 Medicine</b><span>Partner</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://www.myacpl.org/" target="_blank" rel="noopener"><img src="logos/acpl-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Athens County Public Libraries</b><span>Wells and Nelsonville libraries</span></span><span class="vh"> (opens in a new tab)</span></a></li></ul></div></div></div>
+</section>
 
-  <section class="reel" aria-labelledby="reel-h">
+<section class="band" aria-labelledby="reel-h">
+  <div class="wrap">
     <h2 class="vh" id="reel-h">Photos from past events</h2>
-    <ul class="reel-row">
-        <li data-rv><a href="gallery.html"><img src="gallery/albany-3-sm.jpg" width="800" height="450" alt="Kids and volunteers working at tables all around a library meeting room" loading="lazy" decoding="async"></a></li>
-        <li data-rv><a href="gallery.html"><img src="gallery/albany-5-sm.jpg" width="600" height="800" alt="Kids at tables near a red easel board in the library meeting room" loading="lazy" decoding="async"></a></li>
-        <li data-rv><a href="gallery.html"><img src="gallery/albany-1-sm.jpg" width="800" height="604" alt="Kids and volunteers stand together in a library meeting room holding a handmade Albany Puzzle Circle sign" loading="lazy" decoding="async"></a></li>
-        <li data-rv><a href="gallery.html"><img src="gallery/albany-4-sm.jpg" width="600" height="800" alt="Kids bent over puzzle sheets at a library table while volunteers help" loading="lazy" decoding="async"></a></li>
-        <li data-rv><a href="gallery.html"><img src="gallery/albany-2-sm.jpg" width="800" height="600" alt="A paper sign reading Albany Puzzle Circle hangs over the door of a meeting room full of kids at puzzle tables" loading="lazy" decoding="async"></a></li>
-    </ul>
-    <p class="reel-cap" data-rv>Puzzle nights at the Wells Library in Albany. <a href="gallery.html">See the gallery</a></p>
-  </section>
-
-  <section class="story" id="about" aria-labelledby="about-h">
-    <div class="story-pin">
-      <h2 class="story-lines" id="about-h">
-        <span class="sl sl1">Free math for any kid in Athens County.</span>
-        <span class="sl sl2">Students teach it.</span>
-        <span class="sl sl3">Nobody pays.</span>
-      </h2>
+    <div class="reel">
+      <a href="gallery.html"><img src="gallery/albany-3-sm.jpg" width="800" height="450" alt="Kids and volunteers working at tables all around a library meeting room" loading="lazy" decoding="async"></a>
+      <a href="gallery.html"><img src="gallery/albany-5-sm.jpg" width="600" height="800" alt="Kids at tables near a red easel board in the library meeting room" loading="lazy" decoding="async"></a>
+      <a href="gallery.html"><img src="gallery/albany-1-sm.jpg" width="800" height="604" alt="Kids and volunteers stand together in a library meeting room holding a handmade Albany Puzzle Circle sign" loading="lazy" decoding="async"></a>
+      <a href="gallery.html"><img src="gallery/albany-4-sm.jpg" width="600" height="800" alt="Kids bent over puzzle sheets at a library table while volunteers help" loading="lazy" decoding="async"></a>
+      <a href="gallery.html"><img src="gallery/albany-2-sm.jpg" width="800" height="600" alt="A paper sign reading Albany Puzzle Circle hangs over the door of a meeting room full of kids at puzzle tables" loading="lazy" decoding="async"></a>
     </div>
-  </section>
+    <p class="reel-cap">Puzzle nights at the Wells Library in Albany. <a href="gallery.html">See the gallery</a></p>
+  </div>
+</section>
 
-  <section class="sec nums" id="numbers" aria-labelledby="nums-h">
-    <span class="tag l" aria-hidden="true">Year one</span>
-    <span class="tag r" aria-hidden="true">Athens County, Ohio</span>
-    <div class="in">
-      <div class="nums-head" data-rv>
-        <h2 class="h2" id="nums-h">Our first year, in numbers</h2>
-        <p class="lede">We run puzzle events at the Wells and Nelsonville libraries and around Athens County, plus a small team that trains for competitions.</p>
-      </div>
-      <ul class="nums-grid">
-        <li class="n n-rust n-wide" data-rv><p class="n-big" aria-hidden="true"><span data-count="7">7</span></p><p class="n-what"><span class="vh">7 </span>free events in our first year</p></li>
-        <li class="n n-gold" data-rv><p class="n-big" aria-hidden="true"><span data-count="4">4</span></p><p class="n-what"><span class="vh">4 </span>at the Wells Library in Albany, for elementary kids</p></li>
-        <li class="n n-green" data-rv><p class="n-big" aria-hidden="true"><span data-count="3">3</span></p><p class="n-what"><span class="vh">3 </span>in neighborhoods around the county, for middle and high schoolers</p></li>
-        <li class="n n-ink" data-rv><p class="n-big" aria-hidden="true"><span data-count="12">12</span>+</p><p class="n-what"><span class="vh">12+ </span>high school students volunteer to teach</p></li>
-        <li class="n n-sun" data-rv><p class="n-big" aria-hidden="true"><span data-count="10">10</span></p><p class="n-what"><span class="vh">10 </span>Math Captains are training for Math Kangaroo this year</p></li>
-        <li class="n n-red" data-rv><p class="n-big" aria-hidden="true">$<span data-count="0">0</span></p><p class="n-what"><span class="vh">$0 </span>is what any family pays</p></li>
-      </ul>
+<section class="band soft" id="numbers" aria-labelledby="nums-h">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 id="nums-h">Our first year, in numbers</h2>
+      <p class="lede">We run puzzle events at the Wells and Nelsonville libraries and around Athens County, plus a small team that trains for competitions.</p>
     </div>
-  </section>
-
-  <section class="sec" id="ways" aria-labelledby="ways-h">
-    <span class="tag l" aria-hidden="true">Ways in</span>
-    <span class="tag r" aria-hidden="true">Start here, go further</span>
-    <div class="in">
-      <h2 class="h2" id="ways-h" data-rv>Two ways to take part</h2>
-      <div class="wb">
-        <article class="wb-photo wb-a" data-rv aria-labelledby="w1-h">
-          <img src="gallery/albany-3.jpg" width="1600" height="900" alt="Kids and volunteers working at tables all around a library meeting room" loading="lazy" decoding="async">
-          <div class="wb-txt">
-            <p class="step">1. Start here</p>
-            <h3 id="w1-h">Library events</h3>
-            <p>A couple of hours of puzzles, games and problems. Bring a friend. You don't need to be good at math or to have come before.</p>
-          </div>
-        </article>
-        <div class="wb-blk b-gold" data-rv>
-          <p class="wb-big">Free snacks and prizes</p>
-          <p>at every library event</p>
-        </div>
-        <dl class="wb-blk b-green wb-facts" data-rv>
-          <div><dt>Who</dt><dd>Any kid, plus their grown-ups</dd></div>
-          <div><dt>Sign-up</dt><dd>None. Just turn up.</dd></div>
-          <div><dt>Cost</dt><dd>Free</dd></div>
-        </dl>
-        <div class="wb-blk b-ink wb-where" data-rv>
-          <p class="wb-k">Where</p>
-          <p><strong>Elementary:</strong> the Wells Library in Albany and the Nelsonville Public Library.</p>
-          <p><strong>Middle and high school:</strong> neighborhoods around the county.</p>
-        </div>
-
-        <article class="wb-photo wb-b" data-rv aria-labelledby="w2-h">
-          <img src="gallery/albany-4.jpg" width="960" height="1280" alt="Kids bent over puzzle sheets at a library table while volunteers help" loading="lazy" decoding="async">
-          <div class="wb-txt">
-            <p class="step">2. Go further</p>
-            <h3 id="w2-h">Math Captains</h3>
-            <p>Ten students work through real problem solving together. For most of them, Math Kangaroo will be the first competition they have entered.</p>
-            <p><a class="wb-link" href="captains.html">See the Math Captains plan</a></p>
-          </div>
-        </article>
-        <div class="wb-blk b-rust wb-num" data-rv>
-          <p class="wb-big"><span data-count="10">10</span> students</p>
-          <p>Applications open once a year</p>
-        </div>
-        <dl class="wb-blk b-sun wb-facts" data-rv>
-          <div><dt>Every week</dt><dd>Online check-ins</dd></div>
-          <div><dt>Every month</dt><dd>Meet in person at the Athens library</dd></div>
-        </dl>
-        <div class="wb-blk b-teal wb-date" data-rv>
-          <p class="wb-k">Math Kangaroo</p>
-          <p class="wb-big">Thursday, March 18, 2027</p>
-        </div>
-      </div>
+    <div class="stats">
+      <div><p class="num">7</p><p>free events in our first year</p></div>
+      <div><p class="num">12+</p><p>high school students volunteer to teach</p><span class="dots" aria-hidden="true"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+      <div><p class="num">10</p><p>Math Captains are training for Math Kangaroo this year</p><span class="dots" aria-hidden="true"><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i><i class="g"></i></span></div>
+      <div><p class="num">$0</p><p>is what any family pays</p></div>
     </div>
-  </section>
-
-  <section class="sec" id="faq" aria-labelledby="fam-h">
-    <span id="families" aria-hidden="true"></span>
-    <span class="tag l" aria-hidden="true">FAQ</span>
-    <span class="tag r" aria-hidden="true">Families and teachers</span>
-    <div class="in faq">
-      <div style="display:grid;gap:16px">
-        <h2 class="h2" id="fam-h">Questions people ask</h2>
-        <p class="lede">Something missing? Write to us and we'll answer it here too.</p>
+    <div class="events">
+      <h3>Where the 7 events happened</h3>
+      <div class="hbar" role="img" aria-label="7 events: 4 at the Wells Library in Albany for elementary kids, 3 in neighborhoods around the county for middle and high schoolers" data-grow>
+        <span style="flex:4;background:var(--green)">4 at the Wells Library</span><span style="flex:3;background:var(--rust)">3 around the county</span>
       </div>
+      <p class="hbar-key"><span><i style="background:var(--green)"></i>4 at the Wells Library in Albany, for elementary kids</span><span><i style="background:var(--rust)"></i>3 in neighborhoods around the county, for middle and high schoolers</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ways" aria-labelledby="ways-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="ways-h">Two ways to take part</h2></div>
+    <div class="ways">
+      <article class="way" aria-labelledby="w1-h">
+        <div class="ph"><img src="gallery/albany-3.jpg" width="1600" height="900" alt="Kids and volunteers working at tables all around a library meeting room" loading="lazy" decoding="async"></div>
+        <div class="tx">
+          <p class="step">1. Start here</p>
+          <h3 id="w1-h">Library events</h3>
+          <p>A couple of hours of puzzles, games and problems. Bring a friend. You don't need to be good at math or to have come before.</p>
+          <p class="hl">Free snacks and prizes at every library event</p>
+          <dl class="facts">
+            <div><dt>Who</dt><dd>Any kid, plus their grown-ups</dd></div>
+            <div><dt>Sign-up</dt><dd>None. Just turn up.</dd></div>
+            <div><dt>Cost</dt><dd>Free</dd></div>
+            <div><dt>Where</dt><dd><strong>Elementary:</strong> the Wells Library in Albany and the Nelsonville Public Library.<br><strong>Middle and high school:</strong> neighborhoods around the county.</dd></div>
+          </dl>
+        </div>
+      </article>
+      <div class="arrow" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 24h30M28 13l11 11-11 11"/></svg></div>
+      <article class="way" aria-labelledby="w2-h">
+        <div class="ph"><img src="gallery/albany-4.jpg" width="960" height="1280" alt="Kids bent over puzzle sheets at a library table while volunteers help" loading="lazy" decoding="async" style="object-position:50% 35%"></div>
+        <div class="tx">
+          <p class="step">2. Go further</p>
+          <h3 id="w2-h">Math Captains</h3>
+          <p>Ten students work through real problem solving together. For most of them, Math Kangaroo will be the first competition they have entered.</p>
+          <p class="hl">10 students. Applications open once a year</p>
+          <dl class="facts">
+            <div><dt>Every week</dt><dd>Online check-ins</dd></div>
+            <div><dt>Every month</dt><dd>Meet in person at the Athens library</dd></div>
+            <div><dt>Math Kangaroo</dt><dd>Thursday, March 18, 2027</dd></div>
+          </dl>
+          <p><a href="captains.html">See the Math Captains plan</a></p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="faq" aria-labelledby="fam-h">
+  <span id="families" aria-hidden="true"></span>
+  <div class="wrap cols">
+    <div class="stack-sm">
+      <h2 id="fam-h">Questions people ask</h2>
+      <p class="lede">Something missing? Write to us and we'll answer it here too.</p>
+    </div>
+    <div><details class="q"><summary>Does it cost anything?</summary><div class="body">No. Every event is free to every family. Nobody who teaches is paid.</div></details><details class="q"><summary>Do we need to sign up for a library event?</summary><div class="body">No. Library events are open to anyone, and the snacks and prizes are free. Turn up, or write first if you'd like to know what to expect.</div></details><details class="q"><summary>My child isn't a "math kid." Is this for them?</summary><div class="body">Yes. If your child is anywhere between bored in math class and obsessed with it, this is for them.</div></details><details class="q"><summary>What ages is it for?</summary><div class="body">Library events in Albany and Nelsonville are for elementary kids. Neighborhood events are for middle and high schoolers, so everyone works on problems that fit.</div></details><details class="q"><summary>Who is teaching?</summary><div class="body">More than a dozen volunteer instructors, all students at high schools in Albany and Athens. Our official advisor is Blake Regan, Associate Professor of Instruction in Mathematics at Ohio University, and other doctoral advisors help guide them.</div></details><details class="q"><summary>What is Math Captains, and how do we apply?</summary><div class="body">Math Captains is a team of ten students who meet online every week and in person once a month, and who compete in Math Kangaroo in March. Applications open once a year. Leave your email below and we'll tell you when. The full plan is on <a href="captains.html">the Math Captains page</a>.</div></details></div>
+  </div>
+</section>
+
+<section class="band" id="why" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="why-h">Why this exists</h2></div>
+    <div class="why-grid">
+      <figure class="quote">
+        <img src="gallery/albany-2.jpg" width="1600" height="1200" alt="A paper sign reading Albany Puzzle Circle hangs over the door of a meeting room full of kids at puzzle tables" loading="lazy" decoding="async">
+        <blockquote>Most kids don’t dislike math. They dislike the version they were given.</blockquote>
+      </figure>
       <div>
-        <details><summary>Does it cost anything?</summary><div class="body">No. Every event is free to every family. Nobody who teaches is paid.</div></details>
-        <details><summary>Do we need to sign up for a library event?</summary><div class="body">No. Library events are open to anyone, and the snacks and prizes are free. Turn up, or write first if you'd like to know what to expect.</div></details>
-        <details><summary>My child isn't a "math kid." Is this for them?</summary><div class="body">Yes. If your child is anywhere between bored in math class and obsessed with it, this is for them.</div></details>
-        <details><summary>What ages is it for?</summary><div class="body">Library events in Albany and Nelsonville are for elementary kids. Neighborhood events are for middle and high schoolers, so everyone works on problems that fit.</div></details>
-        <details><summary>Who is teaching?</summary><div class="body">More than a dozen volunteer instructors, all students at high schools in Albany and Athens. Our official advisor is Blake Regan, Associate Professor of Instruction in Mathematics at Ohio University, and other doctoral advisors help guide them.</div></details>
-        <details><summary>What is Math Captains, and how do we apply?</summary><div class="body">Math Captains is a team of ten students who meet online every week and in person once a month, and who compete in Math Kangaroo in March. Applications open once a year. Leave your email below and we'll tell you when. The full plan is on <a href="captains.html">the Math Captains page</a>.</div></details>
+        <ol class="tline">
+          <li><span class="when">What happened</span><h3>A local school eliminated its gifted program.</h3></li>
+          <li><span class="when">After that</span><h3>A kid here who loved math had nowhere to take it. No team, no club, no competition.</h3><p>The talent stayed. The path went away.</p></li>
+          <li class="key"><span class="when">So</span><h3>A few of us built one, starting with puzzles at the library.</h3></li>
+        </ol>
+        <div class="stars">
+          <p class="bigfig" aria-hidden="true">2</p>
+          <div><p><span class="vh">2 </span>students who come to the Circle have been named <a href="https://www.nationalmathstars.org/" target="_blank" rel="noopener">National Math Stars<span class="vh"> (opens in a new tab)</span></a>.</p><p>The ability was already here, in ordinary classrooms in a rural county.</p></div>
+        </div>
       </div>
     </div>
-  </section>
-
-  <section class="sec why" id="why" aria-labelledby="why-h">
-    <span class="tag l" aria-hidden="true">Why this exists</span>
-    <span class="tag r" aria-hidden="true">Who runs it</span>
-    <div class="in">
-      <h2 class="h2" id="why-h" data-rv>Why this exists</h2>
-      <div class="yb">
-        <figure class="yb-photo y1" data-rv>
-          <img src="gallery/albany-2.jpg" width="1600" height="1200" alt="A paper sign reading Albany Puzzle Circle hangs over the door of a meeting room full of kids at puzzle tables" loading="lazy" decoding="async">
-          <blockquote>Most kids don’t dislike math. They dislike the version they were given.</blockquote>
-        </figure>
-        <div class="yb-blk b-rust" data-rv>
-          <p class="yb-k">What happened</p>
-          <p class="yb-big">A local school eliminated its gifted program.</p>
-        </div>
-        <div class="yb-blk b-ink" data-rv>
-          <p class="yb-k">After that</p>
-          <p class="yb-mid">A kid here who loved math had nowhere to take it. No team, no club, no competition.</p>
-          <p class="yb-sm">The talent stayed. The path went away.</p>
-        </div>
-        <div class="yb-blk b-gold" data-rv>
-          <p class="yb-k">So</p>
-          <p class="yb-big">A few of us built one, starting with puzzles at the library.</p>
-        </div>
-        <figure class="yb-photo y2" data-rv>
-          <img src="gallery/albany-5.jpg" width="1200" height="1600" alt="Kids at tables near a red easel board in the library meeting room" loading="lazy" decoding="async">
-        </figure>
-        <div class="yb-blk b-green" data-rv>
-          <p class="yb-num" aria-hidden="true"><span data-count="2">2</span></p>
-          <p class="yb-mid"><span class="vh">2 </span>students who come to the Circle have been named <a href="https://www.nationalmathstars.org/" target="_blank" rel="noopener">National Math Stars<span class="vh"> (opens in a new tab)</span></a>.</p>
-          <p class="yb-sm">The ability was already here, in ordinary classrooms in a rural county.</p>
-        </div>
-      </div>
-      <h3 class="yb-who" data-rv>Who runs it</h3>
-      <dl class="people">
-        <div data-rv><dt>12+ instructors</dt><dd>High school students from Albany and Athens run the tables at every event.</dd></div>
-        <div data-rv><dt>Advisors</dt><dd>Blake Regan of Ohio University is our official advisor, with other doctoral advisors.</dd></div>
-        <div data-rv><dt>Hardy Wang</dt><dd>Founder and president. Started the Circle as a high school student in Albany.</dd></div>
+    <div class="people">
+      <h3 style="margin-bottom:18px">Who runs it</h3>
+      <dl class="grid3">
+        <div><dt>12+ instructors</dt><dd>High school students from Albany and Athens run the tables at every event.</dd></div>
+        <div><dt>Advisors</dt><dd>Blake Regan of Ohio University is our official advisor, with other doctoral advisors.</dd></div>
+        <div><dt>Hardy Wang</dt><dd>Founder and president. Started the Circle as a high school student in Albany.</dd></div>
       </dl>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec dusk" id="help" aria-labelledby="help-h">
-    <span class="tag l" aria-hidden="true">Help out</span>
-    <span class="tag r" aria-hidden="true">Teach or fund</span>
-    <div class="in">
-      <h2 class="h2" id="help-h">Add a piece</h2>
-      <div class="help">
-        <div>
-          <h3>Teach</h3>
-          <p>If you're a high school student who likes math, you can run a table at an event. You don't need to be the best mathematician in the room. You need to ask a good question and then wait.</p>
-          <p style="margin-top:18px"><a class="textlink" href="#join">Tell us you'd like to teach</a></p>
-        </div>
-        <div>
-          <h3>Fund</h3>
-          <p class="money">$1,517</p>
-          <p>runs Math Captains for a year: practice books, competition fees and travel, and puzzle sets and supplies. We've raised $1,000 so far. Each open event costs about $150 to put on. If your organization funds this kind of work, we'd like to talk.</p>
-          <p style="margin-top:18px"><a class="textlink" href="donate.html">Donate</a> or <a class="textlink" href="captains.html#budget">see the budget</a></p>
-        </div>
+<section class="band soft help" id="help" aria-labelledby="help-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="help-h">Add a piece</h2></div>
+    <div class="cols">
+      <div class="card">
+        <h3>Teach</h3>
+        <p>If you're a high school student who likes math, you can run a table at an event. You don't need to be the best mathematician in the room. You need to ask a good question and then wait.</p>
+        <p style="margin-top:18px"><a class="btn ghost" href="#join">Tell us you'd like to teach</a></p>
+      </div>
+      <div class="card">
+        <h3>Fund</h3>
+        <div class="money"><span class="bigfig">$1,517</span></div>
+        <p>runs Math Captains for a year: practice books, competition fees and travel, and puzzle sets and supplies. We've raised $1,000 so far. Each open event costs about $150 to put on. If your organization funds this kind of work, we'd like to talk.</p>
+        <div style="margin-top:18px"><div class="meter" role="img" aria-label="$1,000 raised of $1,517"><span style="width:65.9%" data-grow></span></div><p class="meter-key"><strong>$1,000 raised</strong><span>$1,517 goal</span></p></div>
+        <p class="row" style="margin-top:18px"><a class="btn" href="donate.html">Donate</a><a class="btn ghost" href="captains.html#budget">See the budget</a></p>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec" id="join" aria-labelledby="join-h">
-    <span class="tag l" aria-hidden="true">Come along</span>
-    <span class="tag r" aria-hidden="true">Write to Hardy</span>
-    <div class="in">
-      <h2 class="joinmark" id="join-h"><span class="vh">Join us</span><span class="lean" aria-hidden="true"><span>J</span><span>O</span><span>I</span><span>N</span><span class="gap"></span><span>U</span><span>S</span></span></h2>
-      <div class="join">
-      <div class="side-info">
+<section class="band" id="join" aria-labelledby="join-h">
+  <div class="wrap">
+    <div class="join">
+      <div class="stack-sm">
+        <h2 id="join-h">Join us</h2>
         <p class="lede">Tell us who you are and we'll send the next event date, Math Captains application news, or whatever you asked about.</p>
-        <div>
+        <div style="margin-top:12px">
           <p class="small">Or email Hardy Wang directly:</p>
-          <p class="mail"><code id="addr">wanghardy10@gmail.com</code> <button class="btn ghost" type="button" id="copyAddr" style="color:var(--text);border-color:var(--text);min-height:40px;font-size:14px;padding:0 14px">Copy</button></p>
+          <p class="mail"><code id="addr">wanghardy10@gmail.com</code> <button class="btn ghost sm" type="button" id="copyAddr">Copy</button></p>
         </div>
       </div>
+      <div class="formcard">
       <div id="formWrap">
         <!-- Paste your Formspree form ID between the quotes in data-formspree (the part after formspree.io/f/). Leave it empty and the form only prepares an email note. -->
         <form id="joinForm" data-formspree="xwlljnyn" novalidate>
@@ -365,51 +382,31 @@
           <div class="row"><button class="btn ghost" type="button" id="sendAnother">Send another</button></div>
         </div>
       </div>
+    
+      </div>
     </div>
-    </div>
-  </section>
-</main>
+  </div>
+</section>
 
+</main>
 <footer>
-  <svg class="foothills strip" data-seed="131" aria-hidden="true"></svg>
-  <div class="in">
+  <svg class="ridges" data-seed="131" data-layers="foot" aria-hidden="true"></svg>
+  <div class="wrap">
     <div>
       <p class="name">Appalachian Puzzle Circle</p>
       <p>Albany, Ohio. Free math, run by student volunteers, for any kid in Athens County who wants it.</p>
       <p class="legal"><a href="privacy.html">Privacy</a><a href="privacy.html#cookies">Cookies</a><a href="privacy.html#children">Children's privacy</a><a href="terms.html">Terms</a></p>
+      <p class="credit">Supported by the Nelsonville Community Foundation of the Foundation for Appalachian Ohio.</p>
     </div>
     <p><a href="#top">Back to the circle</a></p>
   </div>
 </footer>
-
-<script src="site.js?v=c341c76e"></script>
+<script src="site.js?v=3a"></script>
 <script>
 (() => {
   const root = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isPhone = () => matchMedia('(max-width:1060px)').matches;
-  const css = n => getComputedStyle(root).getPropertyValue(n).trim();
-  const setVW = window.PC.setVW;
-
-  const {rng, SVGNS, ridgeLayers, fitTitles, measureCap} = window.PC;
-
-  /* ---------- hills ---------- */
-  function drawHills(){
-    const back = document.getElementById('hillsBack'), front = document.getElementById('hillsFront');
-    [back, front].forEach(s => s.textContent = '');
-    const rb = back.getBoundingClientRect(); const W = Math.max(320, rb.width), H = Math.max(120, rb.height);
-    const sc = isPhone() ? 0.9 : W / 1440;
-    back.setAttribute('viewBox', `0 0 ${W} ${H}`); front.setAttribute('viewBox', `0 0 ${W} ${H}`);
-    const step = Math.max(8, W/90);
-    const L = [
-      {svg: back,  base: H*0.30, amp: H*0.10, seed: 11, fill: css('--ridge-1')},
-      {svg: back,  base: H*0.44, amp: H*0.09, seed: 29, fill: css('--ridge-2')},
-      {svg: front, base: H*0.66, amp: H*0.075, seed: 47, fill: css('--ridge-3'), trees: [css('--leaf-amber'), css('--leaf-red'), css('--leaf-olive'), '#B4672A'], dens: 1},
-      {svg: front, base: H*0.86, amp: H*0.05, seed: 83, fill: css('--ridge-4'), trees: [css('--leaf-gold'), css('--leaf-amber'), css('--leaf-red'), css('--leaf-olive')], dens: 1.15, big: 1.35, trunk: true}
-    ];
-    ridgeLayers(back, W, H, L.filter(l => l.svg === back), sc, step);
-    ridgeLayers(front, W, H, L.filter(l => l.svg === front), sc, step);
-  }
+  const SVGNS = 'http://www.w3.org/2000/svg';
 
   /* ---------- handshake circle ---------- */
   const N = 10, R = 80;
@@ -466,7 +463,7 @@
       <ellipse class="shadow" cx="20" cy="47.6" rx="12.5" ry="2.4"/>
       ${arm('l')}${arm('r')}${backHair}
       <path d="M9.4 47 L10.6 33.4 Q11.2 28 16.4 27.6 L23.6 27.6 Q28.8 28 29.4 33.4 L30.6 47Z" fill="${k.shirt}" ${SW}/>
-      <text x="20" y="43" text-anchor="middle" font-family="Andika, sans-serif" font-weight="700" font-size="9.5" fill="${k.num}">${n}</text>
+      <text x="20" y="43" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="9.5" fill="${k.num}">${n}</text>
       <circle cx="20" cy="17.5" r="9" fill="${k.skin}" ${SW}/>
       <circle cx="16.8" cy="18.8" r="1.05" fill="${INK}"/><circle cx="23.2" cy="18.8" r="1.05" fill="${INK}"/>
       ${hairSvg(k)}
@@ -597,83 +594,6 @@
     tick();
   });
 
-  /* ---------- scroll beat ---------- */
-  const heroWrap = document.querySelector('.hero-wrap');
-  const tl1 = document.querySelector('.tl1'), tl2 = document.querySelector('.tl2');
-  let pSmooth = 0, rafOn = false;
-  function targetP(){
-    if (isPhone()) return 0;
-    const vh = innerHeight, hh = document.getElementById('hero').offsetHeight;
-    const start = Math.max(0, hh - vh);
-    return Math.min(1, Math.max(0, (scrollY - start - vh*0.04) / (vh * 0.62)));
-  }
-  function frame(){
-    const t = targetP();
-    pSmooth += (t - pSmooth) * (reduce ? 1 : 0.2);
-    if (Math.abs(t - pSmooth) < 0.001) pSmooth = t;
-    const prev = scrollP; scrollP = pSmooth;
-    if (scrollP < autoFloor) autoFloor = scrollP;
-    if (!autoAll && Math.floor(prev*45) !== Math.floor(scrollP*45)) render();
-    if (!reduce && !isPhone()){
-      const e = scrollP < .5 ? 4*scrollP**3 : 1 - (-2*scrollP+2)**3/2;
-      const u = parseFloat(getComputedStyle(root).getPropertyValue('--vw')) / 1440 || 1;
-      ring.style.transform = `scale(${1 + 0.1*e})`;
-      tl1.style.transform = `translateY(${-22*e*u}px)`;
-      tl2.style.transform = `translateY(${26*e*u}px)`;
-      document.getElementById('hillsFront').style.transform = `translateY(${36*e*u}px)`;
-    }
-    if (t !== pSmooth) requestAnimationFrame(frame); else rafOn = false;
-  }
-  function kick(){ if (!rafOn){ rafOn = true; requestAnimationFrame(frame); } }
-  addEventListener('scroll', kick, {passive: true});
-
-  /* ---------- falling leaves ---------- */
-  const cv = document.getElementById('leaves'), cx = cv.getContext('2d');
-  let leaves = [], heroVisible = true, lastT = 0;
-  function sizeCanvas(){
-    const r = cv.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-    cv.width = r.width * dpr; cv.height = r.height * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const n = isPhone() ? 9 : 18, cols = [css('--leaf-gold'), css('--leaf-amber'), '#F0D27A', css('--leaf-red')];
-    const R2 = rng(7);
-    leaves = [...Array(n)].map(() => ({x: R2()*r.width, y: R2()*r.height, s: 7 + R2()*9, vy: 14 + R2()*22, sway: 12 + R2()*26, ph: R2()*6, rot: R2()*6, vr: (R2()-.5)*1.4, c: cols[Math.floor(R2()*cols.length)]}));
-  }
-  function drawLeaves(t){
-    if (!heroVisible || document.hidden){ lastT = 0; requestAnimationFrame(drawLeaves); return; }
-    const dt = lastT ? Math.min(0.05, (t - lastT)/1000) : 0; lastT = t;
-    const W = cv.clientWidth, H = cv.clientHeight; cx.clearRect(0, 0, W, H);
-    leaves.forEach(l => {
-      l.y += l.vy*dt; l.ph += dt*0.9; l.rot += l.vr*dt;
-      if (l.y > H + 20){ l.y = -20; l.x = Math.random()*W; }
-      const x = l.x + Math.sin(l.ph)*l.sway;
-      cx.save(); cx.translate(x, l.y); cx.rotate(l.rot);
-      cx.beginPath(); cx.moveTo(-l.s*1.5, 0);
-      cx.quadraticCurveTo(-l.s*0.2, -l.s*0.8, l.s*1.5, 0);
-      cx.quadraticCurveTo(-l.s*0.2, l.s*0.8, -l.s*1.5, 0);
-      cx.fillStyle = l.c; cx.fill();
-      cx.beginPath(); cx.moveTo(-l.s*1.7, 0); cx.lineTo(l.s*1.3, 0); cx.strokeStyle = 'rgba(22,33,29,.35)'; cx.lineWidth = 1; cx.stroke();
-      cx.restore();
-    });
-    requestAnimationFrame(drawLeaves);
-  }
-  if ('IntersectionObserver' in window){
-    new IntersectionObserver(es => { heroVisible = es[0].isIntersecting; }).observe(document.getElementById('hero'));
-  }
-
-  /* ---------- load sequence ---------- */
-  function intro(){
-    if (reduce || !Element.prototype.animate) return;
-    const ease = 'cubic-bezier(.2,.8,.2,1)';
-    const a = (el, kf, o) => el && el.animate(kf, Object.assign({easing: ease, fill: 'backwards'}, o));
-    a(document.querySelector('.nav'), [{opacity: 0, transform: 'translateY(-12px)'}, {opacity: 1, transform: 'none'}], {duration: 700, delay: 80});
-    document.querySelectorAll('.tl svg').forEach((s, i) => a(s, [{transform: 'translateY(102%)'}, {transform: 'none'}], {duration: 1100, delay: 150 + i*140}));
-    a(document.getElementById('hillsBack'), [{transform: 'translateY(8%)'}, {transform: 'none'}], {duration: 1300});
-    a(document.querySelector('.ring .disc'), [{opacity: 0, transform: 'scale(.86)'}, {opacity: 1, transform: 'none'}], {duration: 1000, delay: 250});
-    dots.forEach((d, i) => a(d.querySelector('.kid'), [{transform: 'translate(-50%,-56%) scale(0)'}, {transform: 'translate(-50%,-56%) scale(1)'}], {duration: 520, delay: 600 + i*60, easing: 'cubic-bezier(.3,1.5,.5,1)'}));
-    a(document.getElementById('brief'), [{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 800, delay: 900});
-    a(document.getElementById('tally'), [{opacity: 0, transform: 'translateY(16px)'}, {opacity: 1, transform: 'none'}], {duration: 800, delay: 1000});
-    document.querySelectorAll('.side').forEach((s, i) => a(s, [{opacity: 0}, {opacity: 1}], {duration: 700, delay: 300 + i*40}));
-  }
-
   /* ---------- join form ---------- */
   const jf = document.getElementById('joinForm'), done = document.getElementById('done'), sent = document.getElementById('sent');
   const FORM_ID = (jf.dataset.formspree || '').trim();
@@ -739,12 +659,7 @@
   document.getElementById('copyNote').addEventListener('click', () => copy(document.getElementById('noteText').textContent, document.getElementById('copyMsg'), 'Copied. Paste it into an email to ' + addr + '.'));
   document.getElementById('editNote').addEventListener('click', () => { done.hidden = true; jf.hidden = false; jf.elements.name.focus(); });
 
-  /* ---------- boot ---------- */
-  function layout(){ setVW(); fitTitles(); drawHills(); window.PC.drawStrips(); sizeCanvas(); kick(); }
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(layout, 120); });
   render();
-  const go = () => { measureCap(); layout(); intro(); if (!reduce) requestAnimationFrame(drawLeaves); };
-  (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('100px "Bowlby One"').then(() => document.fonts.ready), new Promise(r => setTimeout(r, 1500))]).then(go) : go();
 })();
 </script>
 </body>

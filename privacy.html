@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vfCi9WYnmBeBSbIKZx6heaymJZmVf8kePYkEbkrFMvU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' ; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy policy | Appalachian Puzzle Circle</title>
+<meta name="claude:search" content="Privacy policy for a small volunteer math program website: what the sign-up form collects, cookies, and children's privacy.">
 <meta name="description" content="How the Appalachian Puzzle Circle handles the information you send us, including cookies and children's privacy.">
 <link rel="canonical" href="https://appalachianpuzzlecircles.com/privacy.html">
 <meta property="og:type" content="website">
@@ -17,41 +18,37 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#B8451F">
-<link rel="stylesheet" href="site.css?v=275f332a">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="site.css?v=3a">
+<style>
+.policy{max-width:72ch;display:grid;gap:14px}
+.policy h2{font-size:clamp(24px,2.6vw,30px);margin-top:26px}
+.policy p,.policy li{color:#2E3833}
+.policy ul{margin:0;padding-left:1.2em;display:grid;gap:8px}
+.updated{font:600 14px var(--body);color:var(--muted)!important}
+.short{font-size:19px;color:var(--ink)!important;border-left:3px solid var(--green);padding-left:14px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the policy</a>
-
-<header class="phead">
-  <nav class="nav" aria-label="Main">
-      <a class="brand" href="index.html">
-        <svg class="mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="#FBF1DE" stroke-width="11" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#5E9C82"><circle cx="100" cy="20" r="21"/><circle cx="22" cy="158" r="21"/><circle cx="178" cy="158" r="21"/></g><circle cx="100" cy="112" r="23" fill="#E5A727"/></svg>
-        <span>Appalachian<br>Puzzle Circle</span>
-      </a>
-      <ul>
-        <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li>
-        <li><a href="captains.html">Captains</a></li>
-        <li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="donate.html">Donate</a></li>
-      </ul>
-      <a class="btn joinbtn" href="index.html#join"><span class="jb-eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span><span class="jb-text">Join us</span></a>
-    </nav>
-    <ul class="mnav" aria-label="Sections">
-      <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li>
-    </ul>
-  <div class="top">
-    <h1 class="vh">Privacy policy</h1>
-    <div class="tl" aria-hidden="true"><svg><text>PRIVACY</text></svg></div>
-    <p class="intro">What we collect, why, and how to ask us to delete it. This page also covers cookies and children's privacy.</p>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 200 180" aria-hidden="true"><g stroke="#15201C" stroke-width="12" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="23" fill="#E3B341"/></svg><span>Appalachian<br>Puzzle Circle</span></a>
+    <nav aria-label="Main"><ul class="nav"><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li></ul></nav>
+    <a class="btn sm joinlink" href="index.html#join">Join us</a>
+    <details class="mnav"><summary aria-label="Menu">Menu</summary><ul><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li><li><a href="index.html#join">Join us</a></li></ul></details>
   </div>
-  <svg class="strip" data-seed="113" data-sky="1" aria-hidden="true"></svg>
 </header>
-
-<main id="main" class="page">
-  <section class="sec" aria-label="Privacy policy">
-    <div class="in">
-      <div class="policy">
+<main id="main">
+<section class="phead ">
+  <div class="wrap">
+    <h1>Privacy policy</h1>
+    <p class="intro">What we collect, why, and how to ask us to delete it. This page also covers cookies and children's privacy.</p>
+    
+  </div>
+  <svg class="ridges" data-seed="67" aria-hidden="true"></svg>
+</section>
+<section class="band" aria-label="Privacy policy"><div class="wrap"><div class="policy">
         <p class="updated">Last updated November 7, 2026</p>
         <p class="short">The short version: we only collect what you type into our sign-up form, we use it to write back to you, and we never sell or share it. This site uses no cookies, no analytics and no ads.</p>
 
@@ -96,30 +93,21 @@
 
         <h2 id="changes">Changes</h2>
         <p>If we change this policy, we'll update the date at the top of this page. If a change affects how we use information you've already given us, we'll email you first.</p>
-      </div>
-    </div>
-  </section>
+      </div></div></section>
 </main>
-
 <footer>
-  <svg class="foothills strip" data-seed="153" aria-hidden="true"></svg>
-  <div class="in">
+  <svg class="ridges" data-seed="131" data-layers="foot" aria-hidden="true"></svg>
+  <div class="wrap">
     <div>
       <p class="name">Appalachian Puzzle Circle</p>
       <p>Albany, Ohio. Free math, run by student volunteers, for any kid in Athens County who wants it.</p>
       <p class="legal"><a href="privacy.html">Privacy</a><a href="privacy.html#cookies">Cookies</a><a href="privacy.html#children">Children's privacy</a><a href="terms.html">Terms</a></p>
+      <p class="credit">Supported by the Nelsonville Community Foundation of the Foundation for Appalachian Ohio.</p>
     </div>
-    <p><a href="index.html">Back to the handshake puzzle</a></p>
+    <p><a href="index.html">Back to the front page</a></p>
   </div>
 </footer>
+<script src="site.js?v=3a"></script>
 
-<script src="site.js?v=c341c76e"></script>
-<script>
-(() => {
-  const go = () => { window.PC.setVW(); window.PC.measureCap(); window.PC.fitTitles(); window.PC.drawStrips(); };
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(go, 120); });
-  (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('100px "Bowlby One"').then(() => document.fonts.ready), new Promise(r => setTimeout(r, 1500))]).then(go) : go();
-})();
-</script>
 </body>
 </html>

@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4ujofG2MLOOLKMaRZbD4NFMO03XuJAnfYRSq+HjLJZs=' 'sha256-vfCi9WYnmBeBSbIKZx6heaymJZmVf8kePYkEbkrFMvU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4ujofG2MLOOLKMaRZbD4NFMO03XuJAnfYRSq+HjLJZs='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gallery | Appalachian Puzzle Circle</title>
+<meta name="claude:search" content="Photo gallery from library puzzle events, laid out in justified rows with a full-screen viewer. Kids' faces are blurred.">
 <meta name="description" content="Photos from Appalachian Puzzle Circle events at the Wells and Nelsonville libraries and around Athens County, Ohio.">
 <link rel="canonical" href="https://appalachianpuzzlecircles.com/gallery.html">
 <meta property="og:type" content="website">
@@ -17,44 +18,55 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#B8451F">
-<link rel="stylesheet" href="site.css?v=275f332a">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="site.css?v=3a">
+<style>
+.ga-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:24px}
+.ga-filters{display:flex;flex-wrap:wrap;gap:8px}
+.ga-filters button{min-height:40px;padding:0 14px;border-radius:6px;border:1px solid var(--line2);background:#fff;font:600 14px var(--body);cursor:pointer}
+.ga-filters button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ga-grid{position:relative;list-style:none;margin:0;padding:0;column-gap:12px}
+.ga-grid li{position:absolute}
+.ga-tile{display:block;width:100%;height:100%;padding:0;border:0;border-radius:10px;overflow:hidden;cursor:zoom-in;background:var(--soft)}
+.ga-tile img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.ga-tile:hover img{transform:scale(1.03)}
+.ga-note{margin-top:28px;max-width:70ch}
+.ga-empty{display:grid;gap:12px;justify-items:start}
+.ga-empty svg{display:none}
+.ga-box{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh}
+.ga-box::backdrop{background:rgba(12,18,15,.9)}
+.ga-box figure{width:100%;height:100%;display:grid;place-items:center;align-content:center;gap:12px;padding:60px 70px}
+.ga-box img{max-width:100%;max-height:calc(100vh - 160px);border-radius:8px;object-fit:contain}
+.ga-box figcaption{color:#fff;display:flex;gap:16px;font-size:16px}
+.ga-count{color:#B9C8BF}
+.ga-btn{position:fixed;min-width:48px;min-height:48px;border-radius:6px;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.35);color:#fff;font:600 16px var(--body);cursor:pointer;padding:0 16px}
+.ga-close{top:16px;right:16px}.ga-prev{left:14px;top:50%}.ga-next{right:14px;top:50%}
+@media (max-width:600px){.ga-box figure{padding:64px 12px}.ga-prev,.ga-next{top:auto;bottom:16px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the photos</a>
-
-<header class="phead">
-  <nav class="nav" aria-label="Main">
-      <a class="brand" href="index.html">
-        <svg class="mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="#FBF1DE" stroke-width="11" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#5E9C82"><circle cx="100" cy="20" r="21"/><circle cx="22" cy="158" r="21"/><circle cx="178" cy="158" r="21"/></g><circle cx="100" cy="112" r="23" fill="#E5A727"/></svg>
-        <span>Appalachian<br>Puzzle Circle</span>
-      </a>
-      <ul>
-        <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li>
-        <li><a href="captains.html">Captains</a></li>
-        <li><a href="gallery.html">Philosophy</a></li><li><a href="gallery.html" aria-current="page">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="donate.html">Donate</a></li>
-      </ul>
-      <a class="btn joinbtn" href="index.html#join"><span class="jb-eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span><span class="jb-text">Join us</span></a>
-    </nav>
-    <ul class="mnav" aria-label="Sections">
-      <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="gallery.html">Philosophy</a></li><li><a href="gallery.html" aria-current="page">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li>
-    </ul>
-  <div class="top">
-    <h1 class="vh">Photo gallery</h1>
-    <div class="tl" aria-hidden="true"><svg><text>GALLERY</text></svg></div>
-    <p class="intro">Puzzle tables, library afternoons and the occasional argument about an answer. Photos from our events around Athens County. Kids' faces are blurred.</p>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 200 180" aria-hidden="true"><g stroke="#15201C" stroke-width="12" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="23" fill="#E3B341"/></svg><span>Appalachian<br>Puzzle Circle</span></a>
+    <nav aria-label="Main"><ul class="nav"><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html" aria-current="page">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li></ul></nav>
+    <a class="btn sm joinlink" href="index.html#join">Join us</a>
+    <details class="mnav"><summary aria-label="Menu">Menu</summary><ul><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html" aria-current="page">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li><li><a href="index.html#join">Join us</a></li></ul></details>
   </div>
-  <svg class="strip" data-seed="83" data-sky="1" aria-hidden="true"></svg>
 </header>
-
-<main id="main" class="page">
-  <section class="sec" id="photos" aria-labelledby="photos-h">
-    <span class="tag l" aria-hidden="true">From our events</span>
-    <span class="tag r" aria-hidden="true">Athens County</span>
-    <div class="in">
+<main id="main">
+<section class="phead ">
+  <div class="wrap">
+    <h1>Gallery</h1>
+    <p class="intro">Puzzle tables, library afternoons and the occasional argument about an answer. Photos from our events around Athens County. Kids' faces are blurred.</p>
+    
+  </div>
+  <svg class="ridges" data-seed="53" aria-hidden="true"></svg>
+</section>
+<section class="band" id="photos" aria-labelledby="photos-h">
+  <div class="wrap">
       <div class="ga-head">
-        <h2 class="h2" id="photos-h">From our events</h2>
+        <h2 id="photos-h">From our events</h2>
         <div class="ga-filters" role="group" aria-label="Filter photos" hidden></div>
       </div>
       <!--
@@ -121,10 +133,9 @@
         <p class="small">Have a photo from an event? Send it to <a href="mailto:wanghardy10@gmail.com">wanghardy10@gmail.com</a>.</p>
       </div>
       <p class="small ga-note">We don't post photos of kids without written permission from a parent or guardian, and we don't put kids' names in captions. To have a photo taken down, write to <a href="mailto:wanghardy10@gmail.com">wanghardy10@gmail.com</a> and we'll remove it. <a href="privacy.html#children">Children's privacy</a></p>
-    </div>
-  </section>
-
-  <dialog class="ga-box" id="ga-box" aria-label="Photo viewer">
+  </div>
+</section>
+<dialog class="ga-box" id="ga-box" aria-label="Photo viewer">
     <figure>
       <img id="ga-img" alt="">
       <figcaption><span id="ga-cap"></span><span class="ga-count" id="ga-count"></span></figcaption>
@@ -134,27 +145,19 @@
     <button class="ga-btn ga-next" type="button" data-act="next" aria-label="Next photo">&rarr;</button>
   </dialog>
 </main>
-
 <footer>
-  <svg class="foothills strip" data-seed="291" aria-hidden="true"></svg>
-  <div class="in">
+  <svg class="ridges" data-seed="131" data-layers="foot" aria-hidden="true"></svg>
+  <div class="wrap">
     <div>
       <p class="name">Appalachian Puzzle Circle</p>
       <p>Albany, Ohio. Free math, run by student volunteers, for any kid in Athens County who wants it.</p>
       <p class="legal"><a href="privacy.html">Privacy</a><a href="privacy.html#cookies">Cookies</a><a href="privacy.html#children">Children's privacy</a><a href="terms.html">Terms</a></p>
+      <p class="credit">Supported by the Nelsonville Community Foundation of the Foundation for Appalachian Ohio.</p>
     </div>
-    <p><a href="index.html">Back to the handshake puzzle</a></p>
+    <p><a href="index.html">Back to the front page</a></p>
   </div>
 </footer>
-
-<script src="site.js?v=c341c76e"></script>
-<script>
-(() => {
-  const go = () => { window.PC.setVW(); window.PC.measureCap(); window.PC.fitTitles(); window.PC.drawStrips(); };
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(go, 120); });
-  (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('100px "Bowlby One"').then(() => document.fonts.ready), new Promise(r => setTimeout(r, 1500))]).then(go) : go();
-})();
-</script>
+<script src="site.js?v=3a"></script>
 <script id="gallery-js">
 (() => {
   let photos = [];

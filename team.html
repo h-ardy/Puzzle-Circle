@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vfCi9WYnmBeBSbIKZx6heaymJZmVf8kePYkEbkrFMvU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' ; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team | Appalachian Puzzle Circle</title>
+<meta name="claude:search" content="Team page for a student-run math program, listing student leaders, instructors and a faculty advisor with initials badges.">
 <meta name="description" content="The students and advisors who run the Appalachian Puzzle Circle, a free math program for kids in Athens County, Ohio.">
 <link rel="canonical" href="https://appalachianpuzzlecircles.com/team.html">
 <meta property="og:type" content="website">
@@ -17,42 +18,46 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#B8451F">
-<link rel="stylesheet" href="site.css?v=275f332a">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="site.css?v=3a">
+<style>
+.team-group{margin-bottom:clamp(40px,5vw,64px)}
+.team-group h2{font-size:clamp(26px,3vw,34px);margin-bottom:22px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.members{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.members{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.members{grid-template-columns:minmax(0,1fr)}}
+.member{display:grid;grid-template-columns:76px minmax(0,1fr);gap:18px;align-items:start}
+.shot{position:relative;width:76px;height:76px;border-radius:50%;overflow:hidden;background:var(--green-l)}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot .initials{display:none;position:absolute;inset:0;place-items:center;font:700 24px var(--head);color:var(--green)}
+.shot.noimg img{display:none}.shot.noimg .initials{display:grid}
+.member h3{font-size:20px}
+.role{font:600 15px var(--body);color:var(--rust);margin:4px 0 8px}
+.about{color:var(--muted);font-size:16px}
+.adv-note{margin-top:18px}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the team</a>
-
-<header class="phead">
-  <nav class="nav" aria-label="Main">
-      <a class="brand" href="index.html">
-        <svg class="mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="#FBF1DE" stroke-width="11" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#5E9C82"><circle cx="100" cy="20" r="21"/><circle cx="22" cy="158" r="21"/><circle cx="178" cy="158" r="21"/></g><circle cx="100" cy="112" r="23" fill="#E5A727"/></svg>
-        <span>Appalachian<br>Puzzle Circle</span>
-      </a>
-      <ul>
-        <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html" aria-current="page">Team</a></li>
-        <li><a href="captains.html">Captains</a></li>
-        <li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="donate.html">Donate</a></li>
-      </ul>
-      <a class="btn joinbtn" href="index.html#join"><span class="jb-eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span><span class="jb-text">Join us</span></a>
-    </nav>
-    <ul class="mnav" aria-label="Sections">
-      <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html" aria-current="page">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li>
-    </ul>
-  <div class="top">
-    <h1 class="vh">Meet the team</h1>
-    <div class="tl" aria-hidden="true"><svg><text>THE TEAM</text></svg></div>
-    <p class="intro">Students from Albany and Athens run every table, with a few grown-ups backing them up. Nobody here is paid.</p>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 200 180" aria-hidden="true"><g stroke="#15201C" stroke-width="12" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="23" fill="#E3B341"/></svg><span>Appalachian<br>Puzzle Circle</span></a>
+    <nav aria-label="Main"><ul class="nav"><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html" aria-current="page">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li></ul></nav>
+    <a class="btn sm joinlink" href="index.html#join">Join us</a>
+    <details class="mnav"><summary aria-label="Menu">Menu</summary><ul><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html" aria-current="page">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html">Donate</a></li><li><a href="index.html#join">Join us</a></li></ul></details>
   </div>
-  <svg class="strip" data-seed="61" data-sky="1" aria-hidden="true"></svg>
 </header>
-
-<main id="main" class="page">
-  <section class="sec" id="team" aria-label="Team members">
-    <span class="tag l" aria-hidden="true">Who runs it</span>
-    <span class="tag r" aria-hidden="true">Students teaching students</span>
-    <div class="in">
+<main id="main">
+<section class="phead ">
+  <div class="wrap">
+    <h1>Meet the team</h1>
+    <p class="intro">Students from Albany and Athens run every table, with a few grown-ups backing them up. Nobody here is paid.</p>
+    
+  </div>
+  <svg class="ridges" data-seed="37" aria-hidden="true"></svg>
+</section>
+<section class="band" id="team" aria-label="Team members">
+  <div class="wrap">
 <!--
   HOW TO ADD SOMEONE
   1. Put their photo in the "team" folder as a square-ish .jpg, named like the src below (team/hardy.jpg).
@@ -131,40 +136,24 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="sec" id="next" aria-labelledby="next-h">
-    <span class="tag l" aria-hidden="true">Help out</span>
-    <span class="tag r" aria-hidden="true">Teach at an event</span>
-    <div class="in pnext">
-      <div style="display:grid;gap:14px">
-        <h2 class="h2" id="next-h">Want to teach?</h2>
-        <p class="lede">If you're a high school student who likes math, you can run a table at an event.</p>
-      </div>
-      <a class="btn paper" href="index.html#join">Tell us you'd like to teach</a>
-    </div>
-  </section>
+</section>
+<section class="band" id="next" aria-labelledby="next-h" style="padding-top:0">
+  <div class="wrap"><div class="cta"><div class="stack-sm"><h2 id="next-h">Want to teach?</h2><p class="lede">If you're a high school student who likes math, you can run a table at an event.</p></div><a class="btn" href="index.html#join">Tell us you'd like to teach</a></div></div>
+</section>
 </main>
-
 <footer>
-  <svg class="foothills strip" data-seed="211" aria-hidden="true"></svg>
-  <div class="in">
+  <svg class="ridges" data-seed="131" data-layers="foot" aria-hidden="true"></svg>
+  <div class="wrap">
     <div>
       <p class="name">Appalachian Puzzle Circle</p>
       <p>Albany, Ohio. Free math, run by student volunteers, for any kid in Athens County who wants it.</p>
       <p class="legal"><a href="privacy.html">Privacy</a><a href="privacy.html#cookies">Cookies</a><a href="privacy.html#children">Children's privacy</a><a href="terms.html">Terms</a></p>
+      <p class="credit">Supported by the Nelsonville Community Foundation of the Foundation for Appalachian Ohio.</p>
     </div>
-    <p><a href="index.html">Back to the handshake puzzle</a></p>
+    <p><a href="index.html">Back to the front page</a></p>
   </div>
 </footer>
+<script src="site.js?v=3a"></script>
 
-<script src="site.js?v=c341c76e"></script>
-<script>
-(() => {
-  const go = () => { window.PC.setVW(); window.PC.measureCap(); window.PC.fitTitles(); window.PC.drawStrips(); };
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(go, 120); });
-  (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('100px "Bowlby One"').then(() => document.fonts.ready), new Promise(r => setTimeout(r, 1500))]).then(go) : go();
-})();
-</script>
 </body>
 </html>

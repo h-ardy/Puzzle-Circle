@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ehZ2EO6YnKchjSQ+eOuspJcYSV48hnCV4ftPRN9ANio='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-SxBZUKlRULAVsD3DlguD3XxWWoy4J3KAVN16Lj+ruho='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donate | Appalachian Puzzle Circle</title>
+<meta name="claude:search" content="Donation page for a free student-run math program. Shows a fundraising progress bar, a chart of what each gift amount buys, ways to give and tax status.">
 <meta name="description" content="Give to the Appalachian Puzzle Circle. Every dollar pays for math books, competition fees and travel for kids in Athens County, Ohio.">
 <link rel="canonical" href="https://appalachianpuzzlecircles.com/donate.html">
 <meta property="og:type" content="website">
@@ -17,126 +18,111 @@
 <link rel="icon" href="favicon.ico" sizes="32x32">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#B8451F">
-<link rel="stylesheet" href="site.css?v=275f332a">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="site.css?v=3a">
+<style>
+.gifts{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.gifts li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 16px;align-items:center}
+.gifts .amt{font:700 24px var(--head);text-align:right;grid-row:span 2}
+.gifts .gb{height:14px;background:var(--line);border-radius:3px;overflow:hidden}
+.gifts .bar{display:block;height:100%;background:var(--green);border-radius:3px;min-width:10px}
+.gifts li:nth-child(4) .bar{background:var(--gold)}.gifts li:nth-child(5) .bar{background:var(--rust)}
+.gifts .gt{color:var(--muted);font-size:16px}
+.ways2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.ways2 li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;display:grid;gap:8px;align-content:start}
+.ways2 li p{color:var(--muted)}
+@media (max-width:700px){.ways2{grid-template-columns:minmax(0,1fr)}}
+.big2{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the donation options</a>
-
-<header class="phead">
-  <nav class="nav" aria-label="Main">
-      <a class="brand" href="index.html">
-        <svg class="mark" viewBox="0 0 200 180" aria-hidden="true"><g stroke="#FBF1DE" stroke-width="11" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#5E9C82"><circle cx="100" cy="20" r="21"/><circle cx="22" cy="158" r="21"/><circle cx="178" cy="158" r="21"/></g><circle cx="100" cy="112" r="23" fill="#E5A727"/></svg>
-        <span>Appalachian<br>Puzzle Circle</span>
-      </a>
-      <ul>
-        <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li>
-        <li><a href="captains.html">Captains</a></li>
-        <li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li>
-        <li><a href="donate.html" aria-current="page">Donate</a></li>
-      </ul>
-      <a class="btn joinbtn" href="index.html#join"><span class="jb-eyes" aria-hidden="true"><span class="eye"><i></i></span><span class="eye"><i></i></span></span><span class="jb-text">Join us</span></a>
-    </nav>
-    <ul class="mnav" aria-label="Sections">
-      <li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html" aria-current="page">Donate</a></li>
-    </ul>
-  <div class="top">
-    <h1 class="vh">Donate to the Appalachian Puzzle Circle</h1>
-    <div class="tl" aria-hidden="true"><svg><text>DONATE</text></svg></div>
-    <p class="intro">Every dollar goes to the kids: books, competition fees and the ride to the test. Instructors are volunteers and libraries lend the rooms, so nothing goes to salaries or rent.</p>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 200 180" aria-hidden="true"><g stroke="#15201C" stroke-width="12" stroke-linecap="round"><line x1="100" y1="20" x2="22" y2="158"/><line x1="100" y1="20" x2="178" y2="158"/><line x1="22" y1="158" x2="178" y2="158"/><line x1="100" y1="20" x2="100" y2="112"/><line x1="22" y1="158" x2="100" y2="112"/><line x1="178" y1="158" x2="100" y2="112"/></g><g fill="#2F6350"><circle cx="100" cy="20" r="22"/><circle cx="22" cy="158" r="22"/><circle cx="178" cy="158" r="22"/></g><circle cx="100" cy="112" r="23" fill="#E3B341"/></svg><span>Appalachian<br>Puzzle Circle</span></a>
+    <nav aria-label="Main"><ul class="nav"><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html" aria-current="page">Donate</a></li></ul></nav>
+    <a class="btn sm joinlink" href="index.html#join">Join us</a>
+    <details class="mnav"><summary aria-label="Menu">Menu</summary><ul><li><a href="puzzles.html">Puzzles</a></li><li><a href="team.html">Team</a></li><li><a href="captains.html">Captains</a></li><li><a href="philosophy.html">Philosophy</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="index.html#faq">FAQ</a></li><li><a href="donate.html" aria-current="page">Donate</a></li><li><a href="index.html#join">Join us</a></li></ul></details>
   </div>
-  <svg class="strip" data-seed="73" data-sky="1" aria-hidden="true"></svg>
 </header>
-
-<main id="main" class="page">
-  <section class="sec" id="progress" aria-labelledby="prog-h">
-    <span class="tag l" aria-hidden="true">This year</span>
-    <span class="tag r" aria-hidden="true">$517 to go</span>
-    <div class="in g-split">
-      <div class="g-prose">
-        <h2 class="h2" id="prog-h">$517 to go</h2>
-        <p class="lede">The Math Captains budget for this year is $1,517. We've raised $1,000.</p>
-      </div>
-      <div class="g-prose">
-        <div class="g-raise d-raise" role="img" aria-label="$1,000 raised of $1,517, $517 to go"><span style="width:65.9%"></span></div>
-        <p class="g-raise-key"><strong>$1,000 raised</strong><span>$1,517 goal</span></p>
-        <p class="small">After that, the next things we want to fund are Chromebooks for students without a computer at home, and medals at the end of the year. <a href="captains.html#budget">See the full budget</a>.</p>
-      </div>
+<main id="main">
+<section class="phead ">
+  <div class="wrap">
+    <h1>Donate</h1>
+    <p class="intro">Every dollar goes to the kids: books, competition fees and the ride to the test. Instructors are volunteers and libraries lend the rooms, so nothing goes to salaries or rent.</p>
+    
+  </div>
+  <svg class="ridges" data-seed="23" aria-hidden="true"></svg>
+</section>
+<section class="band" id="progress" aria-labelledby="prog-h">
+  <div class="wrap cols">
+    <div class="stack-sm">
+      <h2 id="prog-h">$517 to go</h2>
+      <p class="lede">The Math Captains budget for this year is $1,517. We've raised $1,000.</p>
     </div>
-  </section>
-
-  <section class="sec" id="what" aria-labelledby="what-h">
-    <span class="tag l" aria-hidden="true">What a gift buys</span>
-    <span class="tag r" aria-hidden="true">From our budget</span>
-    <div class="in g-split">
-      <div class="g-prose">
-        <h2 class="h2" id="what-h">What your gift pays for</h2>
-        <p class="lede">These amounts come straight from the Math Captains budget.</p>
-      </div>
-      <ul class="d-gifts">
-        <li><span class="amt">$15</span><span>Six Math Kangaroo practice booklets for one student</span></li>
-        <li><span class="amt">$18</span><span>One Beast Academy Puzzles book for sessions</span></li>
-        <li><span class="amt">$25</span><span>One student's Math Kangaroo registration</span></li>
-        <li><span class="amt">$152</span><span>One Math Captain's whole year</span></li>
-        <li><span class="amt">$300</span><span>The trip to the testing site, with meals, for the whole group</span></li>
-      </ul>
+    <div class="stack-sm">
+      <div class="big2"><span class="bigfig">66%</span><span class="small">of this year's budget raised</span></div>
+      <div class="meter" role="img" aria-label="$1,000 raised of $1,517, $517 to go"><span style="width:65.9%" data-grow></span></div>
+      <p class="meter-key" style="margin-top:0"><strong>$1,000 raised</strong><span>$1,517 goal</span></p>
+      <p class="small">After that, the next things we want to fund are Chromebooks for students without a computer at home, and medals at the end of the year. <a href="captains.html#budget">See the full budget</a>.</p>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="sec dusk" id="give" aria-labelledby="give-h">
-    <span class="tag l" aria-hidden="true">Ways to give</span>
-    <span class="tag r" aria-hidden="true">Any amount helps</span>
-    <div class="in">
-      <h2 class="h2" id="give-h">Ways to give</h2>
-      <!-- To turn on online giving, paste your donation page link (Zeffy, PayPal, GoFundMe...) between the quotes in data-donate-url. -->
-      <ul class="g-fund d-ways" id="ways-list" data-donate-url="">
-        <li id="give-online" hidden><h3>Online</h3><p>Give any amount by card. <a class="btn d-btn" id="donate-link" href="#" target="_blank" rel="noopener">Donate online</a></p></li>
-        <li><h3>Write to us</h3><p>Tell us how much you'd like to give and we'll send the details for paying by check or online. Email <strong>wanghardy10@gmail.com</strong>, or use <a href="index.html#join">the form on the front page</a> and tick "Funding the program".</p></li>
-        <li><h3>Books and supplies</h3><p>Math Kangaroo practice booklets, Beast Academy Puzzles books, puzzle and game sets, mini whiteboards and markers. Write first so we can tell you what we still need.</p></li>
-        <li><h3>Sponsor a student</h3><p>$152 covers one Math Captain for the year. We'll send you a note on how the year went.</p></li>
-        <li><h3>Organizations</h3><p>If your organization funds math or education in Appalachian Ohio, we'll send the full budget and a short report at the end of the year.</p></li>
-      </ul>
+<section class="band soft" id="what" aria-labelledby="what-h">
+  <div class="wrap cols">
+    <div class="stack-sm">
+      <h2 id="what-h">What your gift pays for</h2>
+      <p class="lede">These amounts come straight from the Math Captains budget.</p>
     </div>
-  </section>
+    <ul class="gifts"><li><span class="amt">$15</span><span class="gb"><span class="bar" style="width:5.0%" data-grow></span></span><span class="gt">Six Math Kangaroo practice booklets for one student</span></li><li><span class="amt">$18</span><span class="gb"><span class="bar" style="width:6.0%" data-grow></span></span><span class="gt">One Beast Academy Puzzles book for sessions</span></li><li><span class="amt">$25</span><span class="gb"><span class="bar" style="width:8.3%" data-grow></span></span><span class="gt">One student's Math Kangaroo registration</span></li><li><span class="amt">$152</span><span class="gb"><span class="bar" style="width:50.7%" data-grow></span></span><span class="gt">One Math Captain's whole year</span></li><li><span class="amt">$300</span><span class="gb"><span class="bar" style="width:100.0%" data-grow></span></span><span class="gt">The trip to the testing site, with meals, for the whole group</span></li></ul>
+  </div>
+</section>
 
-  <section class="sec" id="tax" aria-labelledby="tax-h">
-    <span class="tag l" aria-hidden="true">Good to know</span>
-    <span class="tag r" aria-hidden="true">Tax status</span>
-    <div class="in g-split">
-      <h2 class="h2" id="tax-h">Tax status</h2>
-      <div class="g-prose">
-        <p>We're fiscally sponsored by a 501(c)(3) nonprofit, so gifts made through our sponsor are tax-deductible. Write to us before you give and we'll send the sponsor's details. You make the gift out to the sponsor with our name in the memo, and the sponsor sends your tax receipt.</p>
-        <p>Gifts made straight to us, outside the sponsor, are not tax-deductible. We're also working toward our own 501(c)(3) status.</p>
-      </div>
+<section class="band" id="give" aria-labelledby="give-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="give-h">Ways to give</h2></div>
+    <!-- To turn on online giving, paste your donation page link (Zeffy, PayPal, GoFundMe...) between the quotes in data-donate-url. -->
+    <ul class="ways2" id="ways-list" data-donate-url="">
+      <li id="give-online" hidden><h3>Online</h3><p>Give any amount by card.</p><p><a class="btn" id="donate-link" href="#" target="_blank" rel="noopener">Donate online</a></p></li>
+      <li><h3>Write to us</h3><p>Tell us how much you'd like to give and we'll send the details for paying by check or online. Email <strong style="color:var(--ink)">wanghardy10@gmail.com</strong>, or use <a href="index.html#join">the form on the front page</a> and tick "Funding the program".</p></li>
+      <li><h3>Books and supplies</h3><p>Math Kangaroo practice booklets, Beast Academy Puzzles books, puzzle and game sets, mini whiteboards and markers. Write first so we can tell you what we still need.</p></li>
+      <li><h3>Sponsor a student</h3><p>$152 covers one Math Captain for the year. We'll send you a note on how the year went.</p></li>
+      <li><h3>Organizations</h3><p>If your organization funds math or education in Appalachian Ohio, we'll send the full budget and a short report at the end of the year.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band soft" id="tax" aria-labelledby="tax-h">
+  <div class="wrap cols">
+    <h2 id="tax-h">Tax status</h2>
+    <div class="prose">
+      <p>We're fiscally sponsored by a 501(c)(3) nonprofit, so gifts made through our sponsor are tax-deductible. Write to us before you give and we'll send the sponsor's details. You make the gift out to the sponsor with our name in the memo, and the sponsor sends your tax receipt.</p>
+      <p>Gifts made straight to us, outside the sponsor, are not tax-deductible. We're also working toward our own 501(c)(3) status.</p>
     </div>
-  </section>
+  </div>
+</section>
+
 </main>
-
 <footer>
-  <svg class="foothills strip" data-seed="291" aria-hidden="true"></svg>
-  <div class="in">
+  <svg class="ridges" data-seed="131" data-layers="foot" aria-hidden="true"></svg>
+  <div class="wrap">
     <div>
       <p class="name">Appalachian Puzzle Circle</p>
       <p>Albany, Ohio. Free math, run by student volunteers, for any kid in Athens County who wants it.</p>
       <p class="legal"><a href="privacy.html">Privacy</a><a href="privacy.html#cookies">Cookies</a><a href="privacy.html#children">Children's privacy</a><a href="terms.html">Terms</a></p>
+      <p class="credit">Supported by the Nelsonville Community Foundation of the Foundation for Appalachian Ohio.</p>
     </div>
-    <p><a href="index.html">Back to the handshake puzzle</a></p>
+    <p><a href="index.html">Back to the front page</a></p>
   </div>
 </footer>
-
-<script src="site.js?v=c341c76e"></script>
+<script src="site.js?v=3a"></script>
 <script>
-(() => {
+{
   const list = document.getElementById('ways-list');
   const url = (list.dataset.donateUrl || '').trim();
-  if (/^https:\/\//.test(url)) {
-    document.getElementById('donate-link').href = url;
-    document.getElementById('give-online').hidden = false;
-  }
-  const go = () => { window.PC.setVW(); window.PC.measureCap(); window.PC.fitTitles(); window.PC.drawStrips(); };
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(go, 120); });
-  (document.fonts && document.fonts.load) ? Promise.race([document.fonts.load('100px "Bowlby One"').then(() => document.fonts.ready), new Promise(r => setTimeout(r, 1500))]).then(go) : go();
-})();
+  if (/^https:\/\//.test(url)) { document.getElementById('donate-link').href = url; document.getElementById('give-online').hidden = false; }
+}
 </script>
 </body>
 </html>
