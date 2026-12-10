@@ -51,8 +51,8 @@
       const seed = +svg.dataset.seed || 131, sc = W < 700 ? 0.75 : W / 1440, step = Math.max(8, W/90);
       svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio', 'none');
       const L = svg.dataset.layers === 'foot' ? [
-        {base: H*0.42, amp: H*0.14, seed, fill: css('--ridge-3'), trees: leaves, dens: .9},
-        {base: H*0.78, amp: H*0.10, seed: seed + 20, fill: css('--foot'), trees: leaves, dens: 1.1, big: 1.15, trunk: true}
+        {base: H*0.58, amp: H*0.12, seed, fill: css('--ridge-3'), trees: leaves, dens: .9},
+        {base: H*0.86, amp: H*0.07, seed: seed + 20, fill: css('--foot'), trees: leaves, dens: 1.1, big: 1.1, trunk: true}
       ] : [
         {base: H*0.30, amp: H*0.12, seed: seed + 40, fill: css('--ridge-1')},
         {base: H*0.48, amp: H*0.11, seed: seed + 60, fill: css('--ridge-2')},

@@ -84,8 +84,8 @@ p{margin:0}
 .ridges.short{height:clamp(110px,12vw,160px)}
 
 /* footer */
-footer{position:relative;background:var(--foot);color:#E9EFEB;margin-top:clamp(40px,6vw,80px)}
-footer .ridges{position:absolute;bottom:100%;height:clamp(90px,10vw,140px)}
+footer{position:relative;background:var(--foot);color:#E9EFEB;margin-top:clamp(120px,13vw,170px)}
+footer .ridges{position:absolute;bottom:calc(100% - 2px);height:clamp(110px,11vw,150px);overflow:visible}
 footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:flex-end;padding-top:34px;padding-bottom:40px}
 footer .name{font:700 22px var(--head);color:#fff;margin-bottom:6px}
 footer p{max-width:52ch}
