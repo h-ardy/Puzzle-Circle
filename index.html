@@ -26,9 +26,11 @@
 /* hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(#fff 50%,#F2F6F3)}
 .hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(170px,17vw,240px)}
-.hero h1{font-size:clamp(46px,7vw,88px)}
+.hero h1{font-size:clamp(42px,6vw,76px)}
+.hero .kick{font:600 18px var(--body);color:var(--muted);margin-bottom:10px}
 .hero .say{display:grid;gap:2px;margin-top:22px;font:600 clamp(20px,2vw,24px)/1.35 var(--head)}
-.hero .say span:nth-child(2){color:var(--green)}.hero .say span:nth-child(3){color:var(--rust)}
+.hero .say span:nth-child(2){color:var(--green)}
+.hero .say{font-size:clamp(22px,2.2vw,28px)}
 .hero .row{margin-top:28px}
 .hero .next{margin-top:22px;font-size:16px;color:var(--muted);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .hs{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,2.4vw,28px);box-shadow:0 18px 40px rgba(21,32,28,.07)}
@@ -135,10 +137,10 @@
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap">
     <div>
-      <h1 id="hero-h">Free math, forever.<span class="vh"> Appalachian Puzzle Circle: free math puzzles for kids in Athens County, Ohio</span></h1>
-      <p class="say"><span>Free math for any kid in Athens County.</span><span>Students teach it.</span><span>Nobody pays.</span></p>
-      <div class="row"><a class="btn" href="#join">Get the next date by email</a><a class="btn ghost" href="puzzles.html">Try a puzzle</a></div>
-      <p class="next"><span><strong style="color:var(--ink)">Free snacks and prizes</strong> at every library event. Next date coming soon. <a href="#join">Get it by email</a></span></p>
+      <h1 id="hero-h">Friday, December 11<span class="vh">. Appalachian Puzzle Circle: free math puzzles for kids in Athens County, Ohio</span></h1>
+      <p class="say"><span>Free puzzle afternoon, 4 to 6 pm</span><span>Nelsonville Public Library</span><span>For kids in grades 2 to 5</span></p>
+      <div class="row"><a class="btn" href="#join">Sign up</a><a class="btn ghost" href="puzzles.html">Try a puzzle</a></div>
+      <p class="next"><span><strong style="color:var(--ink)">Free snacks and prizes.</strong> The library's Hot Cocoa Bar runs 2 to 5 pm the same day, so come early.</span></p>
     </div>
     <div class="hs">
       <p class="q" id="brief">Ten kids meet at the library. Every kid shakes hands with every other kid once.</p>
