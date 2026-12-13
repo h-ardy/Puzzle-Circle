@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-4vjCGqW9P7JfSPJ7BIzdlpjDXadxBRnWqsEZwodfbFI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-/D81mJ5ouYj7R4R+v0whm3crIuLeKq0M6sqvqAw9NiM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; base-uri 'self'; object-src 'none'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Appalachian Puzzle Circle</title>
@@ -25,8 +25,10 @@
 <style>
 /* hero */
 .hero{position:relative;overflow:hidden;background:linear-gradient(#fff 50%,#F2F6F3)}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(170px,17vw,240px)}
-.hero h1{font-size:clamp(42px,6vw,76px)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,3vw,40px);padding-bottom:clamp(96px,9vw,130px);min-height:calc(100svh - 72px)}
+.hero .lede{margin-top:18px;font-size:clamp(17px,1.5vw,20px);line-height:1.5;color:var(--ink);max-width:38ch}
+.hero .drift-field{max-height:calc(100svh - 72px - 150px);aspect-ratio:1.02/1;justify-self:center;width:min(100%,calc((100svh - 222px) * 1.02))}
+.hero h1{font-size:clamp(36px,4.6vw,62px)}
 .hero .kick{font:600 18px var(--body);color:var(--muted);margin-bottom:10px}
 .hero .say{display:grid;gap:2px;margin-top:22px;font:600 clamp(20px,2vw,24px)/1.35 var(--head)}
 .hero .say span:nth-child(2){color:var(--green)}
@@ -55,8 +57,42 @@
 .count{display:flex;align-items:baseline;gap:10px;font:700 44px/1 var(--head)}
 .count small{font:600 16px var(--body);color:var(--muted)}
 .status{color:var(--muted);font-size:16px;min-height:3em}
-@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0}.hero .drift-field{max-height:none;width:100%}}
 @media (max-width:420px){.dot{width:44px;height:44px}.dot .kid{width:46px}}
+
+/* floating portraits */
+.drift{overflow:hidden}
+.drift-wrap{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.drift-field{position:relative;aspect-ratio:1.02/1}
+.pf{position:absolute;left:var(--x);top:var(--y);width:var(--w);z-index:var(--z);display:block;background:#fff;padding:8px 8px 10px;border:1px solid var(--line);box-shadow:0 14px 30px rgba(21,32,28,.14);text-decoration:none;color:var(--ink);transform:rotate(var(--r));animation:pf var(--d) ease-in-out var(--dl) infinite;transition:box-shadow .25s}
+.pf img{display:block;width:100%;height:auto;aspect-ratio:auto}
+.pf span{display:block;margin-top:7px;font:600 13px/1.25 var(--body);color:var(--muted)}
+.pf:hover,.pf:focus-visible{z-index:20;animation-play-state:paused;box-shadow:0 22px 44px rgba(21,32,28,.22)}
+.pf:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@keyframes pf{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-12px) rotate(calc(var(--r) * .6))}}
+@media (prefers-reduced-motion:reduce){.pf{animation:none}}
+@media (max-width:860px){.drift-wrap{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.drift-field{aspect-ratio:.9/1}.pf{padding:4px;box-shadow:0 8px 18px rgba(21,32,28,.16)}.pf span{display:none}}
+
+/* centered hero, photos in a ring */
+.hero-stage{position:relative;z-index:2;min-height:calc(100svh - 72px);max-width:1440px;margin:0 auto;display:grid;place-items:center;padding:28px 24px clamp(110px,10vw,140px)}
+.hero-txt{position:relative;z-index:10;max-width:min(520px,36vw);text-align:center}
+.hero-txt .lede{margin:18px auto 0;max-width:44ch}
+.hero-txt .row{justify-content:center}
+.hero-txt .next{justify-content:center;text-align:center}
+.ring-photos{position:absolute;inset:0}
+.ring-photos .pf{left:var(--x);top:var(--y);width:var(--w);translate:-50% -50%;padding:6px 6px 7px}
+.ring-photos .pf span{font-size:11.5px;margin-top:4px}
+@media (max-width:1100px){.ring-photos .pf{width:calc(var(--w) * .74)}.hero-txt{max-width:44vw}}
+@media (max-width:860px){
+ .hero-stage{display:block;min-height:0;padding:28px 18px 120px}
+ .ring-photos{position:static;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:24px}
+ .ring-photos .pf{position:relative;left:auto;top:auto;translate:none;width:auto;padding:4px}
+ .ring-photos .pf span{display:none}
+ .ring-photos .pf:nth-child(n+9){display:none}
+ .ring-photos .pf img{aspect-ratio:3/4;object-fit:cover}
+ .hero-txt{max-width:none}
+}
 /* supporters: a slow rotating strip */
 .sup{border-bottom:1px solid var(--line)}
 .sup .wrap{display:flex;align-items:center;gap:16px 32px;padding-top:22px;padding-bottom:22px}
@@ -135,27 +171,30 @@
 <main id="main">
 
 <section class="hero" aria-labelledby="hero-h">
-  <div class="wrap">
-    <div>
-      <h1 id="hero-h">Friday, December 11<span class="vh">. Appalachian Puzzle Circle: free math puzzles for kids in Athens County, Ohio</span></h1>
-      <p class="say"><span>Free puzzle afternoon, 4 to 6 pm</span><span>Nelsonville Public Library</span><span>For kids in grades 2 to 5</span></p>
-      <div class="row"><a class="btn" href="#join">Sign up</a><a class="btn ghost" href="puzzles.html">Try a puzzle</a></div>
-      <p class="next"><span><strong style="color:var(--ink)">Free snacks and prizes.</strong> The library's Hot Cocoa Bar runs 2 to 5 pm the same day, so come early.</span></p>
+  <div class="hero-stage">
+    <div class="ring-photos" aria-label="Photos from December 11">
+      <a class="pf" href="gallery.html" style="--x:23%;--y:19%;--w:125px;--r:-4deg;--d:7.0s;--dl:-0.0s"><img src="gallery/nelsonville-dec11-16-sm.jpg" width="600" height="800" alt="One volunteer straps a camera to another volunteer" loading="lazy" decoding="async"><span>Getting the camera ready</span></a>
+      <a class="pf" href="gallery.html" style="--x:8%;--y:30%;--w:165px;--r:3deg;--d:7.7s;--dl:-0.7s"><img src="gallery/nelsonville-dec11-05-sm.jpg" width="800" height="450" alt="Kids and volunteers swap prizes and papers near the welcome table" loading="lazy" decoding="async"><span>Prizes at the front</span></a>
+      <a class="pf" href="gallery.html" style="--x:22%;--y:40%;--w:125px;--r:-2deg;--d:8.4s;--dl:-1.4s"><img src="gallery/nelsonville-dec11-13-sm.jpg" width="600" height="800" alt="Kids eat pizza at long tables during the break" loading="lazy" decoding="async"><span>The pizza break</span></a>
+      <a class="pf" href="gallery.html" style="--x:8%;--y:56%;--w:125px;--r:4deg;--d:9.1s;--dl:-2.1s"><img src="gallery/nelsonville-dec11-02-sm.jpg" width="600" height="800" alt="Two volunteers test the riddle sheets at a table with Q-bitz sets" loading="lazy" decoding="async"><span>Volunteers working the riddle sheets</span></a>
+      <a class="pf" href="gallery.html" style="--x:23%;--y:65%;--w:125px;--r:-3deg;--d:9.8s;--dl:-2.8s"><img src="gallery/nelsonville-dec11-08-sm.jpg" width="600" height="800" alt="Kids talk by the window next to the snack table" loading="lazy" decoding="async"><span>Snack break by the window</span></a>
+      <a class="pf" href="gallery.html" style="--x:9%;--y:80%;--w:125px;--r:2deg;--d:7.0s;--dl:-3.5s"><img src="gallery/nelsonville-dec11-18-sm.jpg" width="600" height="800" alt="Kids work Kanoodle puzzles across a table" loading="lazy" decoding="async"><span>Kanoodle at the table</span></a>
+      <a class="pf" href="gallery.html" style="--x:24%;--y:88%;--w:125px;--r:-5deg;--d:7.7s;--dl:-4.2s"><img src="gallery/nelsonville-dec11-12-sm.jpg" width="600" height="800" alt="Volunteers and family members talk at the edge of the room" loading="lazy" decoding="async"><span>Sign-in corner</span></a>
+      <a class="pf" href="gallery.html" style="--x:11%;--y:14%;--w:125px;--r:3deg;--d:8.4s;--dl:-4.9s"><img src="gallery/nelsonville-dec11-06-sm.jpg" width="450" height="800" alt="Two people lean over a table writing answers on a puzzle sheet" loading="lazy" decoding="async"><span>Writing out an answer</span></a>
+      <a class="pf" href="gallery.html" style="--x:77%;--y:19%;--w:125px;--r:4deg;--d:9.1s;--dl:-5.6s"><img src="gallery/nelsonville-dec11-03-sm.jpg" width="600" height="800" alt="A volunteer hands out puzzle sets at a table of kids" loading="lazy" decoding="async"><span>Handing out the next puzzle</span></a>
+      <a class="pf" href="gallery.html" style="--x:92%;--y:30%;--w:125px;--r:-3deg;--d:9.8s;--dl:-6.3s"><img src="gallery/nelsonville-dec11-17-sm.jpg" width="600" height="800" alt="Volunteers talk across a table between rounds" loading="lazy" decoding="async"><span>Between rounds</span></a>
+      <a class="pf" href="gallery.html" style="--x:78%;--y:40%;--w:125px;--r:2deg;--d:7.0s;--dl:-7.0s"><img src="gallery/nelsonville-dec11-14-sm.jpg" width="600" height="800" alt="A volunteer leans in while two kids work a Kanoodle puzzle" loading="lazy" decoding="async"><span>Kanoodle station</span></a>
+      <a class="pf" href="gallery.html" style="--x:92%;--y:56%;--w:125px;--r:-4deg;--d:7.7s;--dl:-7.7s"><img src="gallery/nelsonville-dec11-04-sm.jpg" width="600" height="800" alt="The Melodies 4 Medicine table with flyers, a purple box and two wooden mascots by the window" loading="lazy" decoding="async"><span>The welcome table</span></a>
+      <a class="pf" href="gallery.html" style="--x:77%;--y:65%;--w:125px;--r:3deg;--d:8.4s;--dl:-8.4s"><img src="gallery/nelsonville-dec11-07-sm.jpg" width="600" height="800" alt="Two volunteers set up a laptop and a camera rig at the front table" loading="lazy" decoding="async"><span>Setting up the camera</span></a>
+      <a class="pf" href="gallery.html" style="--x:91%;--y:80%;--w:165px;--r:-2deg;--d:9.1s;--dl:-9.1s"><img src="gallery/nelsonville-dec11-19-sm.jpg" width="800" height="450" alt="A volunteer holds up a prize while kids line up at the front" loading="lazy" decoding="async"><span>Showing off the prizes</span></a>
+      <a class="pf" href="gallery.html" style="--x:76%;--y:88%;--w:125px;--r:5deg;--d:9.8s;--dl:-9.8s"><img src="gallery/nelsonville-dec11-15-sm.jpg" width="600" height="800" alt="A volunteer talks with a table of kids working through the riddle sheets" loading="lazy" decoding="async"><span>Riddle time</span></a>
+      <a class="pf" href="gallery.html" style="--x:89%;--y:14%;--w:165px;--r:-3deg;--d:7.0s;--dl:-10.5s"><img src="gallery/nelsonville-dec11-09-sm.jpg" width="800" height="600" alt="The room just before the break, with pizza boxes on the front table" loading="lazy" decoding="async"><span>The pizza's here</span></a>
     </div>
-    <div class="hs">
-      <p class="q" id="brief">Ten kids meet at the library. Every kid shakes hands with every other kid once.</p>
-      <div class="ring" id="ring" role="group" aria-label="Handshake puzzle: ten kids in a circle">
-        <div class="disc"></div>
-        <svg class="chords" id="chords" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
-      </div>
-      <div class="tally" id="tally">
-        <p class="count" aria-live="polite"><span id="count">0</span><small id="countLabel">handshakes so far</small></p>
-        <p class="status" id="status" aria-live="polite">Guess how many first. Then drag from kid to kid, or tap two kids.</p>
-        <div class="row">
-          <button class="btn ghost sm" type="button" id="reset">Start over</button>
-          <button class="btn sm" type="button" id="drawRest">Draw the rest</button>
-        </div>
-      </div>
+    <div class="hero-txt">
+      <h1 id="hero-h">Free puzzle afternoons, now in Nelsonville<span class="vh">. Appalachian Puzzle Circle: free math puzzles for kids in Athens County, Ohio</span></h1>
+      <p class="lede">About ten kids and four volunteers filled a room at the Nelsonville Public Library on December 11 for our first puzzle afternoon there: riddles, Kanoodle and Q-bitz, prizes, Domino's pizza and a few new Math Captains.</p>
+      <div class="row"><a class="btn" href="news.html">Read the story</a><a class="btn ghost" href="#join">Get the next date</a></div>
+      <p class="next">The next date is coming soon. Leave your email and you'll hear first.</p>
     </div>
   </div>
   <svg class="ridges" data-seed="11" aria-hidden="true"></svg>
@@ -165,19 +204,7 @@
   <div class="wrap"><h2 id="sp-h">Supported by</h2><div class="sup-view"><div class="sup-track"><ul><li><a href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener"><img src="logos/ncf-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Nelsonville Community Foundation</b><span>Funding</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://melodies4medicine.org/" target="_blank" rel="noopener"><img src="logos/m4m-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Melodies 4 Medicine</b><span>Partner</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a href="https://www.myacpl.org/" target="_blank" rel="noopener"><img src="logos/acpl-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Athens County Public Libraries</b><span>Wells and Nelsonville libraries</span></span><span class="vh"> (opens in a new tab)</span></a></li><li class="rep" aria-hidden="true"><a tabindex="-1" href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener"><img src="logos/ncf-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Nelsonville Community Foundation</b><span>Funding</span></span><span class="vh"> (opens in a new tab)</span></a></li><li class="rep" aria-hidden="true"><a tabindex="-1" href="https://melodies4medicine.org/" target="_blank" rel="noopener"><img src="logos/m4m-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Melodies 4 Medicine</b><span>Partner</span></span><span class="vh"> (opens in a new tab)</span></a></li><li class="rep" aria-hidden="true"><a tabindex="-1" href="https://www.myacpl.org/" target="_blank" rel="noopener"><img src="logos/acpl-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Athens County Public Libraries</b><span>Wells and Nelsonville libraries</span></span><span class="vh"> (opens in a new tab)</span></a></li></ul><ul aria-hidden="true"><li><a tabindex="-1" href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener"><img src="logos/ncf-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Nelsonville Community Foundation</b><span>Funding</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://melodies4medicine.org/" target="_blank" rel="noopener"><img src="logos/m4m-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Melodies 4 Medicine</b><span>Partner</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://www.myacpl.org/" target="_blank" rel="noopener"><img src="logos/acpl-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Athens County Public Libraries</b><span>Wells and Nelsonville libraries</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://appalachianohio.org/nelsonville/about/" target="_blank" rel="noopener"><img src="logos/ncf-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Nelsonville Community Foundation</b><span>Funding</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://melodies4medicine.org/" target="_blank" rel="noopener"><img src="logos/m4m-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Melodies 4 Medicine</b><span>Partner</span></span><span class="vh"> (opens in a new tab)</span></a></li><li><a tabindex="-1" href="https://www.myacpl.org/" target="_blank" rel="noopener"><img src="logos/acpl-mark.png" alt="" width="40" height="40" decoding="async"><span><b>Athens County Public Libraries</b><span>Wells and Nelsonville libraries</span></span><span class="vh"> (opens in a new tab)</span></a></li></ul></div></div></div>
 </section>
 
-<section class="band" aria-labelledby="reel-h">
-  <div class="wrap">
-    <h2 class="vh" id="reel-h">Photos from past events</h2>
-    <div class="reel">
-      <a href="gallery.html"><img src="gallery/albany-3-sm.jpg" width="800" height="450" alt="Kids and volunteers working at tables all around a library meeting room" loading="lazy" decoding="async"></a>
-      <a href="gallery.html"><img src="gallery/albany-5-sm.jpg" width="600" height="800" alt="Kids at tables near a red easel board in the library meeting room" loading="lazy" decoding="async"></a>
-      <a href="gallery.html"><img src="gallery/albany-1-sm.jpg" width="800" height="604" alt="Kids and volunteers stand together in a library meeting room holding a handmade Albany Puzzle Circle sign" loading="lazy" decoding="async"></a>
-      <a href="gallery.html"><img src="gallery/albany-4-sm.jpg" width="600" height="800" alt="Kids bent over puzzle sheets at a library table while volunteers help" loading="lazy" decoding="async"></a>
-      <a href="gallery.html"><img src="gallery/albany-2-sm.jpg" width="800" height="600" alt="A paper sign reading Albany Puzzle Circle hangs over the door of a meeting room full of kids at puzzle tables" loading="lazy" decoding="async"></a>
-    </div>
-    <p class="reel-cap">Puzzle nights at the Wells Library in Albany. <a href="gallery.html">See the gallery</a></p>
-  </div>
-</section>
+
 
 <section class="band soft" id="numbers" aria-labelledby="nums-h">
   <div class="wrap">
@@ -410,192 +437,6 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const SVGNS = 'http://www.w3.org/2000/svg';
 
-  /* ---------- handshake circle ---------- */
-  const N = 10, R = 80;
-  const ring = document.getElementById('ring'), chordsSvg = document.getElementById('chords');
-  const countEl = document.getElementById('count'), countLabel = document.getElementById('countLabel');
-  const statusEl = document.getElementById('status');
-  const drawBtn = document.getElementById('drawRest');
-  const pts = [...Array(N)].map((_, i) => { const a = -Math.PI/2 + i * 2*Math.PI/N; return [R*Math.cos(a), R*Math.sin(a)]; });
-  const key = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`;
-  const ALL = [];
-  for (let s = 1; s <= 5; s++) for (let a = 0; a < N; a++){ const b = (a + s) % N; const k = key(a, b); if (!ALL.includes(k)) ALL.push(k); }
-  const mine = new Set(); let auto = new Set(); const lines = new Map();
-  let sel = null, rubber = null, dragging = false, scrollP = 0, autoFloor = 0, autoAll = false, solvedShown = false;
-
-  const KIDS = [
-    {hair: 'crop',     hc: '#2B1D14', skin: '#E0A97A', shirt: '#5E6B36', num: '#FBF1DE'},
-    {hair: 'pigtails', hc: '#C98B3A', skin: '#F2C9A0', shirt: '#8A2C17', num: '#FBF1DE'},
-    {hair: 'cap',      hc: '#2F5A44', skin: '#8A5634', shirt: '#CF8A2E', num: '#16211D'},
-    {hair: 'curly',    hc: '#1A1512', skin: '#B97A4E', shirt: '#3E5C76', num: '#FBF1DE'},
-    {hair: 'bun',      hc: '#6B3E1F', skin: '#F5D3B5', shirt: '#2F5A44', num: '#FBF1DE'},
-    {hair: 'spiky',    hc: '#A4421F', skin: '#F2C9A0', shirt: '#16211D', num: '#FBF1DE'},
-    {hair: 'long',     hc: '#2B1D14', skin: '#E0A97A', shirt: '#E3B341', num: '#16211D'},
-    {hair: 'bob',      hc: '#1A1512', skin: '#F0C49A', shirt: '#B4672A', num: '#16211D'},
-    {hair: 'ponytail', hc: '#C98B3A', skin: '#B97A4E', shirt: '#5E6B36', num: '#FBF1DE'},
-    {hair: 'crop',     hc: '#6B3E1F', skin: '#8A5634', shirt: '#8A2C17', num: '#FBF1DE'}
-  ];
-  const INK = '#16211D', SW = 'stroke="' + INK + '" stroke-width="1.3" stroke-linejoin="round"';
-  const CROP = 'M11.2 16 Q11.5 7.6 20 7.6 Q28.5 7.6 28.8 16 Q24.5 12.2 20 12.6 Q15.5 12.2 11.2 16Z';
-  function hairSvg(k){
-    const f = `fill="${k.hc}" ${SW}`;
-    switch (k.hair){
-      case 'crop': return `<path d="${CROP}" ${f}/>`;
-      case 'pigtails': return `<circle cx="9.6" cy="20" r="3.2" ${f}/><circle cx="30.4" cy="20" r="3.2" ${f}/><path d="${CROP}" ${f}/>`;
-      case 'bun': return `<circle cx="20" cy="6.6" r="3.6" ${f}/><path d="${CROP}" ${f}/>`;
-      case 'ponytail': return `<ellipse cx="30.4" cy="19.5" rx="2.8" ry="5.6" transform="rotate(-18 30.4 19.5)" ${f}/><path d="${CROP}" ${f}/>`;
-      case 'cap': return `<path d="M11.2 14.8 Q11.4 6.6 20 6.6 Q28.6 6.6 28.8 14.8Z" ${f}/><path d="M18 14.4 L31.5 14.4 Q32.6 16.2 30.4 16.4 L18 16.4Z" ${f}/>`;
-      case 'spiky': return `<path d="M11.2 16 L11.8 10 L14.5 12 L16 7 L18.6 10.6 L20.8 6.3 L22.6 10.6 L25.4 7.4 L26.4 11.6 L28.6 9.8 L28.8 16 Q24.5 12.4 20 12.8 Q15.5 12.4 11.2 16Z" ${f}/>`;
-      case 'bob': return `<path d="M10.6 23 Q9 8.2 20 7.6 Q31 8.2 29.4 23 L27.6 23 Q27.8 13.4 20 13.2 Q12.2 13.4 12.4 23Z" ${f}/>`;
-      case 'long': return `<path d="M11 15 Q11.6 7.6 20 7.6 Q28.4 7.6 29 15 Q24.5 11.6 20 12 Q15.5 11.6 11 15Z" ${f}/>`;
-      case 'curly': {
-        const c = [[12.4,13],[15.6,9.4],[20,8.2],[24.4,9.4],[27.6,13],[11.4,17.2],[28.6,17.2]];
-        return c.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="4.9" fill="${INK}"/>`).join('') + c.map(([x,y]) => `<circle cx="${x}" cy="${y}" r="3.6" fill="${k.hc}"/>`).join('');
-      }
-    }
-    return '';
-  }
-  function kidSvg(k, n){
-    const arm = (side) => {
-      const x0 = side === 'l' ? 12.5 : 27.5, x1 = side === 'l' ? 9.6 : 30.4;
-      return `<g class="arm ${side}"><path d="M${x0} 31 L${x1} 42" stroke="${INK}" stroke-width="5.6" stroke-linecap="round"/><path d="M${x0} 31 L${x1} 42" stroke="${k.shirt}" stroke-width="3.1" stroke-linecap="round"/><circle cx="${x1}" cy="43.2" r="2.3" fill="${k.skin}" ${SW}/></g>`;
-    };
-    const backHair = k.hair === 'long' ? `<path d="M10.2 30 Q8.4 8 20 7.4 Q31.6 8 29.8 30Z" fill="${k.hc}" ${SW}/>` : '';
-    return `<svg class="kid" viewBox="0 0 40 50" aria-hidden="true">
-      <ellipse class="shadow" cx="20" cy="47.6" rx="12.5" ry="2.4"/>
-      ${arm('l')}${arm('r')}${backHair}
-      <path d="M9.4 47 L10.6 33.4 Q11.2 28 16.4 27.6 L23.6 27.6 Q28.8 28 29.4 33.4 L30.6 47Z" fill="${k.shirt}" ${SW}/>
-      <text x="20" y="43" text-anchor="middle" font-family="Source Sans 3, sans-serif" font-weight="700" font-size="9.5" fill="${k.num}">${n}</text>
-      <circle cx="20" cy="17.5" r="9" fill="${k.skin}" ${SW}/>
-      <circle cx="16.8" cy="18.8" r="1.05" fill="${INK}"/><circle cx="23.2" cy="18.8" r="1.05" fill="${INK}"/>
-      ${hairSvg(k)}
-    </svg>`;
-  }
-  const dots = pts.map(([x, y], i) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'dot';
-    b.style.left = (50 + x/2) + '%'; b.style.top = (50 + y/2) + '%';
-    b.setAttribute('aria-label', `Kid ${i+1}`);
-    b.innerHTML = kidSvg(KIDS[i], i + 1);
-    ring.appendChild(b); return b;
-  });
-
-  function lineEl(k, cls){
-    const [a, b] = k.split('-').map(Number);
-    const l = document.createElementNS(SVGNS, 'line');
-    l.setAttribute('x1', pts[a][0]); l.setAttribute('y1', pts[a][1]);
-    l.setAttribute('x2', pts[b][0]); l.setAttribute('y2', pts[b][1]);
-    l.setAttribute('class', cls);
-    chordsSvg.insertBefore(l, chordsSvg.firstChild);
-    if (!reduce && l.animate){
-      const len = Math.hypot(pts[a][0]-pts[b][0], pts[a][1]-pts[b][1]);
-      l.style.strokeDasharray = len; l.animate([{strokeDashoffset: len}, {strokeDashoffset: 0}], {duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)'});
-    }
-    return l;
-  }
-  function degreeOf(i){ let d = 0; ALL.forEach(k => { if ((mine.has(k) || auto.has(k)) && k.split('-').map(Number).includes(i)) d++; }); return d; }
-  function render(){
-    // auto set from scroll or button
-    let want;
-    if (autoAll) want = ALL.filter(k => !mine.has(k));
-    else {
-      const span = Math.max(0.0001, 1 - autoFloor);
-      const n = autoFloor >= 1 ? 0 : Math.floor(Math.min(1, Math.max(0, (scrollP - autoFloor) / span)) * ALL.length + 1e-6);
-      want = ALL.slice(0, n).filter(k => !mine.has(k));
-    }
-    const wantSet = new Set(want);
-    auto.forEach(k => { if (!wantSet.has(k)){ const l = lines.get(k); if (l) l.remove(); lines.delete(k); } });
-    want.forEach(k => { if (!auto.has(k) && !lines.has(k)) lines.set(k, lineEl(k, 'auto')); });
-    auto = wantSet;
-    const total = mine.size + auto.size;
-    countEl.textContent = total;
-    countLabel.textContent = total === 1 ? 'handshake so far' : (total === 45 ? 'handshakes. That’s all of them.' : 'handshakes so far');
-    dots.forEach((d, i) => d.classList.toggle('full', degreeOf(i) === N - 1));
-    if (total === 45){
-      ring.classList.add('solved'); drawBtn.hidden = true;
-      if (!solvedShown){ solvedShown = true;
-        statusEl.textContent = 'Each kid shakes 9 hands: 10\u00a0\u00d7\u00a09\u00a0=\u00a090. That counts every handshake twice, so it\u2019s 90\u00a0\u00f7\u00a02\u00a0=\u00a045.'; }
-    } else {
-      ring.classList.remove('solved'); solvedShown = false; drawBtn.hidden = false;
-      if (auto.size && !autoAll && !mine.size) statusEl.textContent = 'Keep scrolling and the rest draw themselves, neighbors first.';
-      else if (!total) statusEl.textContent = 'Guess how many first. Then drag from kid to kid, or tap two kids.';
-    }
-  }
-  function say(t){ statusEl.textContent = t; }
-  function connect(a, b){
-    if (a === b) return;
-    const k = key(a, b);
-    if (mine.has(k) || auto.has(k)){ say(`Kids ${Math.min(a,b)+1} and ${Math.max(a,b)+1} already shook hands.`); return; }
-    mine.add(k); lines.set(k, lineEl(k, 'mine'));
-    const total = mine.size + auto.size;
-    render();
-    if (total < 45){
-      const full = dots.filter((_, i) => degreeOf(i) === N-1).length;
-      say(full ? `Kids ${Math.min(a,b)+1} and ${Math.max(a,b)+1} shook hands. ${full === 1 ? 'One kid has' : full + ' kids have'} met everyone.` : `Kids ${Math.min(a,b)+1} and ${Math.max(a,b)+1} shook hands. Keep going.`);
-    }
-  }
-  function select(i){
-    dots.forEach(d => d.classList.remove('sel'));
-    sel = i; if (i !== null){ dots[i].classList.add('sel'); }
-  }
-  function toLocal(e){
-    const r = ring.getBoundingClientRect();
-    return [ (e.clientX - r.left) / r.width * 200 - 100, (e.clientY - r.top) / r.height * 200 - 100 ];
-  }
-  function nearest(x, y){
-    let best = null, bd = 1e9; pts.forEach(([px, py], i) => { const d = Math.hypot(px-x, py-y); if (d < bd){ bd = d; best = i; } });
-    return bd < 16 ? best : null;
-  }
-  dots.forEach((d, i) => {
-    d.addEventListener('pointerdown', e => {
-      e.preventDefault();
-      if (sel !== null && sel !== i){ connect(sel, i); select(null); return; }
-      select(i); dragging = true; ring.setPointerCapture(e.pointerId);
-      rubber = document.createElementNS(SVGNS, 'line'); rubber.setAttribute('class', 'rubber');
-      rubber.setAttribute('x1', pts[i][0]); rubber.setAttribute('y1', pts[i][1]);
-      rubber.setAttribute('x2', pts[i][0]); rubber.setAttribute('y2', pts[i][1]);
-      chordsSvg.appendChild(rubber);
-      say(`Kid ${i+1} picked. Now drag or tap to another kid.`);
-    });
-    d.addEventListener('click', e => {
-      if (e.detail !== 0) return; // keyboard only
-      if (sel === null) { select(i); say(`Kid ${i+1} picked. Now pick another kid.`); }
-      else if (sel === i) { select(null); say('Pick cancelled.'); }
-      else { connect(sel, i); select(null); }
-    });
-  });
-  ring.addEventListener('pointermove', e => {
-    if (!dragging || !rubber) return;
-    const [x, y] = toLocal(e); rubber.setAttribute('x2', x); rubber.setAttribute('y2', y);
-  });
-  function endDrag(e){
-    if (!dragging) return; dragging = false;
-    if (rubber){ rubber.remove(); rubber = null; }
-    const [x, y] = toLocal(e); const j = nearest(x, y);
-    if (j !== null && j !== sel){ connect(sel, j); select(null); }
-  }
-  ring.addEventListener('pointerup', endDrag);
-  ring.addEventListener('pointercancel', () => { dragging = false; if (rubber){ rubber.remove(); rubber = null; } });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && sel !== null){ select(null); say('Pick cancelled.'); } });
-
-  document.getElementById('reset').addEventListener('click', () => {
-    mine.forEach(k => { const l = lines.get(k); if (l) l.remove(); lines.delete(k); }); mine.clear();
-    autoAll = false; autoFloor = scrollP >= 0.999 ? 1 : scrollP; select(null);
-    render(); say('Cleared. How many handshakes do you think there will be?');
-  });
-  document.getElementById('drawRest').addEventListener('click', () => {
-    if (reduce){ autoAll = true; render(); return; }
-    const missing = ALL.filter(k => !mine.has(k) && !auto.has(k));
-    if (!missing.length) return;
-    let i = 0; say('Drawing the rest...');
-    const tick = () => {
-      const k = missing[i++]; if (!k) { autoAll = true; render(); return; }
-      auto.add(k); lines.set(k, lineEl(k, 'auto')); countEl.textContent = mine.size + auto.size;
-      setTimeout(tick, 40);
-    };
-    tick();
-  });
-
   /* ---------- join form ---------- */
   const jf = document.getElementById('joinForm'), done = document.getElementById('done'), sent = document.getElementById('sent');
   const FORM_ID = (jf.dataset.formspree || '').trim();
@@ -661,7 +502,7 @@
   document.getElementById('copyNote').addEventListener('click', () => copy(document.getElementById('noteText').textContent, document.getElementById('copyMsg'), 'Copied. Paste it into an email to ' + addr + '.'));
   document.getElementById('editNote').addEventListener('click', () => { done.hidden = true; jf.hidden = false; jf.elements.name.focus(); });
 
-  render();
+
 })();
 </script>
 </body>
